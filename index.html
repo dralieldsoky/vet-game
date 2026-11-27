@@ -1023,11 +1023,17 @@ const P_RIGHT = 10, P_WRONG = 5;
 
 const DB = "https://vetgame-board-default-rtdb.firebaseio.com";
 function fbKey(k) { return String(k || "").replace(/[^\p{L}\p{N}_ -]/gu, "_").slice(0, 24) || "_"; }
-function remotePush(p, k) {
+function remotePush(p, k, tok) {
   try {
     if (typeof fetch !== "function" || !p || !(p.points >= 0)) return;
-    fetch(DB + "/players/" + encodeURIComponent(fbKey(k)) + ".json", { method: "PUT", body: JSON.stringify({ name: String(p.name || "").slice(0, 20), points: Math.max(0, Math.min(1000000, p.points | 0)), right: p.right | 0, wrong: p.wrong | 0, full: p.full | 0, ts: Date.now() }) }).catch(function () {});
+    fetch(DB + "/players/" + encodeURIComponent(fbKey(k)) + ".json", { method: "PUT", body: JSON.stringify({ name: String(p.name || "").slice(0, 20), points: Math.max(0, Math.min(1000000, p.points | 0)), right: p.right | 0, wrong: p.wrong | 0, full: p.full | 0, tok: String(tok || ""), ts: Date.now() }) }).catch(function () {});
   } catch (e) {}
+}
+function remoteOne(k) {
+  return fetch(DB + "/players/" + encodeURIComponent(fbKey(k)) + ".json?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); });
+}
+function newTok() {
+  try { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); } catch (e) { return String(Math.random()).slice(2) + String(Date.now()); }
 }
 function remoteGet() {
   return fetch(DB + "/players.json").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); }).then(function (j) { return j || {}; });
@@ -1087,7 +1093,7 @@ function mountGame(root, CASES, PROFILES, opts) {
 
   // ---------- بيانات اللاعب ----------
   function key(n) { return String(n || "").trim().toLowerCase(); }
-  function playerName() { return (state.name || "").trim().slice(0, 16) || "لاعب"; }
+  function playerName() { return (state.name || "").trim().replace(/\s+/g, " ").slice(0, 20) || "لاعب"; }
   function getP() {
     const d = store.get() || { players: {}, last: "" };
     const k = key(playerName());
@@ -1095,9 +1101,10 @@ function mountGame(root, CASES, PROFILES, opts) {
     return { d, k, p };
   }
   function saveP(p, k, d) {
-    const nd = { players: { ...(d.players || {}), [k]: p }, last: playerName() };
+    const tok = (d.tok || {})[k] || newTok();
+    const nd = { players: { ...(d.players || {}), [k]: p }, last: playerName(), tok: { ...(d.tok || {}), [k]: tok } };
     store.set(nd);
-    remotePush(p, k);
+    remotePush(p, k, tok);
   }
   function titleOf(points) { const n = Math.floor(points / 100); return n < 1 ? "طبيب تحت التدريب 🐣" : TITLES[Math.min(n, TITLES.length) - 1]; }
 
@@ -1137,8 +1144,9 @@ function mountGame(root, CASES, PROFILES, opts) {
         <p class="vg-sub">Veterinary Parasitology Game</p>
         ${scene()}
         <div class="vg-panel">
-          <div class="vg-label">اسمك (اسم بس)</div>
-          <input class="vg-input" data-name maxlength="16" placeholder="اكتب اسمك" value="${esc(state.name)}" autocomplete="off">
+          <div class="vg-label">اسمك (الاسم الأول + اسم العيلة)</div>
+          <input class="vg-input" data-name maxlength="20" placeholder="مثال: علي الدسوقي" value="${esc(state.name)}" autocomplete="off">
+          <div class="vg-note vg-namemsg" style="color:#ff9a9a;display:none"></div>
           <div class="vg-note">نقطتك الحالية: <b>${p.points}</b> · ${titleOf(p.points)}</div>
           <div class="vg-label">اختار الدكتور</div>
           <div class="vg-row">
@@ -1163,7 +1171,19 @@ function mountGame(root, CASES, PROFILES, opts) {
     root.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { state.doctorFemale = b.dataset.g === "f"; renderTitle(); });
     root.querySelectorAll("[data-lv]").forEach((b) => b.onclick = () => { state.level = +b.dataset.lv; renderTitle(); });
     root.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => { state.mode = b.dataset.mode; renderTitle(); });
-    root.querySelector("[data-act=start]").onclick = () => start();
+    root.querySelector("[data-act=start]").onclick = () => {
+      const msg = root.querySelector(".vg-namemsg");
+      const bad = (t) => { msg.textContent = t; msg.style.display = "block"; };
+      const nm = (state.name || "").trim().replace(/\s+/g, " ");
+      if (nm.split(" ").filter(Boolean).length < 2) { bad("اكتب اسمك الأول واسم العيلة (كلمتين على الأقل)، زي: علي الدسوقي"); return; }
+      const d = store.get() || {};
+      if ((d.players || {})[key(nm)] || typeof fetch !== "function") { start(); return; }
+      const btn = root.querySelector("[data-act=start]"); btn.disabled = true;
+      remoteOne(nm).then((r) => {
+        if (r) { btn.disabled = false; bad("الاسم ده مستخدم قبل كده في الترتيب. اختار اسم تاني."); }
+        else start();
+      }).catch(() => start());
+    };
     root.querySelector("[data-act=rank]").onclick = () => { state.screen = "rank"; renderRank(); };
     bind();
   }
