@@ -1049,7 +1049,34 @@ function defaultStore() {
 
 function mountGame(root, CASES, PROFILES, opts) {
   opts = opts || {};
-  const store = opts.store || defaultStore();
+  const RESET = "2026-11-28a";
+  const KEEP = "علي الدسوقي";
+  const raw = opts.store || defaultStore();
+  const store = {
+    get persistent() { return raw.persistent; },
+    get: () => {
+      const v = raw.get();
+      if (v && v.reset === RESET) return v;
+      const kk = String(KEEP).trim().toLowerCase();
+      const kp = v && v.players && v.players[kk];
+      return kp
+        ? { players: { [kk]: kp }, last: kp.name, tok: v.tok && v.tok[kk] ? { [kk]: v.tok[kk] } : {}, reset: RESET }
+        : { players: {}, last: "", tok: {}, reset: RESET };
+    },
+    set: (v) => raw.set({ ...v, reset: RESET })
+  };
+  (function () {
+    const v = raw.get();
+    if (v && v.reset !== RESET) {
+      const d = store.get(), kk = String(KEEP).trim().toLowerCase();
+      if (d.players[kk] && d.players[kk].points > 0) {
+        const tk = (d.tok || {})[kk] || newTok();
+        store.set({ ...d, tok: { ...(d.tok || {}), [kk]: tk } });
+        remotePush(d.players[kk], kk, tk);
+      } else store.set(d);
+    }
+  })();
+
   const G = opts.gen || null;
   const state = {
     screen: "title", doctorFemale: false, level: 0, mode: G ? "endless" : "classic", name: "",
