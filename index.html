@@ -1239,7 +1239,7 @@ function mountGame(root, CASES, PROFILES, opts) {
       if (state.screen !== "rank") return;
       const m = {};
       Object.keys(rem).forEach((k) => { const r = rem[k]; if (r && typeof r.points === "number") m[fbKey(k)] = { name: String(r.name || k), points: r.points, right: r.right | 0, wrong: r.wrong | 0, full: r.full | 0 }; });
-      (d.players ? Object.keys(d.players) : []).forEach((k) => { const p = d.players[k], fk = fbKey(k); if (!m[fk] || p.points > m[fk].points) m[fk] = p; });
+      (d.players ? Object.keys(d.players) : []).forEach((k) => { const p = d.players[k], fk = fbKey(k); m[fk] = p; });
       paint(sort(Object.values(m)), true);
     }).catch(() => { if (state.screen === "rank") paint(sort(local.slice()), false); });
   }
