@@ -1020,6 +1020,19 @@ const TITLES = ["طبيب امتياز 🩺", "طبيب مقيم 🏥", "أخص�
 const PROF_MSGS = ["عاش يا دكتور! ٣٠ حالة صح، كمل كده.", "شغل ممتاز! عينك على الدودة وإيدك على العلاج.", "فخور بيك يا دكتور. كمل ومتقفش.", "كده الباراسيتولوجي بقت في جيبك، كمل!"];
 const P_RIGHT = 10, P_WRONG = 5;
 
+
+const DB = "https://vetgame-board-default-rtdb.firebaseio.com";
+function fbKey(k) { return String(k || "").replace(/[^\p{L}\p{N}_ -]/gu, "_").slice(0, 24) || "_"; }
+function remotePush(p, k) {
+  try {
+    if (typeof fetch !== "function" || !p || !(p.points >= 0)) return;
+    fetch(DB + "/players/" + encodeURIComponent(fbKey(k)) + ".json", { method: "PUT", body: JSON.stringify({ name: String(p.name || "").slice(0, 20), points: Math.max(0, Math.min(1000000, p.points | 0)), right: p.right | 0, wrong: p.wrong | 0, full: p.full | 0, ts: Date.now() }) }).catch(function () {});
+  } catch (e) {}
+}
+function remoteGet() {
+  return fetch(DB + "/players.json").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); }).then(function (j) { return j || {}; });
+}
+
 function defaultStore() {
   let mem = { players: {}, last: "" };
   let ls = null;
@@ -1084,6 +1097,7 @@ function mountGame(root, CASES, PROFILES, opts) {
   function saveP(p, k, d) {
     const nd = { players: { ...(d.players || {}), [k]: p }, last: playerName() };
     store.set(nd);
+    remotePush(p, k);
   }
   function titleOf(points) { const n = Math.floor(points / 100); return n < 1 ? "طبيب تحت التدريب 🐣" : TITLES[Math.min(n, TITLES.length) - 1]; }
 
@@ -1156,19 +1170,31 @@ function mountGame(root, CASES, PROFILES, opts) {
 
   function renderRank() {
     const d = store.get() || { players: {} };
-    const rows = Object.values(d.players || {}).sort((a, b) => b.points - a.points || b.full - a.full).slice(0, 20);
-    root.innerHTML = `
+    const paint = (rows, shared) => {
+      root.innerHTML = `
       <div class="vg-wrap">
         <h1 class="vg-title">🏆 الترتيب</h1>
         ${scene()}
         <div class="vg-panel">
           ${rows.length ? `<ol class="vg-rank-list">${rows.map((r, i) => `<li><span class="vg-pos">${i + 1}</span><span class="vg-pname">${esc(r.name)}<small>${titleOf(r.points)}</small></span><span class="vg-pts">${r.points}<small>✔${r.right} ✘${r.wrong}</small></span></li>`).join("")}</ol>` : `<div class="vg-note">لسه مفيش لاعبين. اكتب اسمك والعب أول حالة.</div>`}
-          <p class="vg-note vg-honest">⚠ الترتيب ده بيتحفظ على جهازك بس (أسماء ونقط، من غير أي بيانات تانية)، ومش مشترك مع أصحابك. ${store.persistent ? "" : "ومش بيتحفظ بعد ما تقفل الصفحة لو فاتحها من غير حساب Instinct."}</p>
+          <p class="vg-note vg-honest">${shared === null ? "⏳ بنجيب الترتيب المشترك…" : shared ? "🌍 ترتيب مشترك مع كل اللي بيلعبوا. ⚠ الأسماء والنقط ظاهرة للكل، وأي حد ممكن يكتب نقط مش حقيقية." : "⚠ مقدرناش نوصل للترتيب المشترك دلوقتي، فده ترتيب جهازك بس (هيتحدث لما النت يرجع)."}</p>
           <button class="vg-big ghost" data-act="home">رجوع</button>
         </div>
       </div>`;
-    root.querySelector("[data-act=home]").onclick = () => { state.screen = "title"; renderTitle(); };
-    bind();
+      root.querySelector("[data-act=home]").onclick = () => { state.screen = "title"; renderTitle(); };
+      bind();
+    };
+    const local = Object.values(d.players || {});
+    const sort = (a) => a.sort((x, y) => y.points - x.points || (y.full | 0) - (x.full | 0)).slice(0, 20);
+    paint(sort(local.slice()), null);
+    if (typeof fetch !== "function") { paint(sort(local.slice()), false); return; }
+    remoteGet().then((rem) => {
+      if (state.screen !== "rank") return;
+      const m = {};
+      Object.keys(rem).forEach((k) => { const r = rem[k]; if (r && typeof r.points === "number") m[fbKey(k)] = { name: String(r.name || k), points: r.points, right: r.right | 0, wrong: r.wrong | 0, full: r.full | 0 }; });
+      (d.players ? Object.keys(d.players) : []).forEach((k) => { const p = d.players[k], fk = fbKey(k); if (!m[fk] || p.points > m[fk].points) m[fk] = p; });
+      paint(sort(Object.values(m)), true);
+    }).catch(() => { if (state.screen === "rank") paint(sort(local.slice()), false); });
   }
 
   // ---------- اختيار الحالات ----------
