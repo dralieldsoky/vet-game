@@ -1177,7 +1177,7 @@ function mountGame(root, CASES, PROFILES, opts) {
         ${scene()}
         <div class="vg-panel">
           ${rows.length ? `<ol class="vg-rank-list">${rows.map((r, i) => `<li><span class="vg-pos">${i + 1}</span><span class="vg-pname">${esc(r.name)}<small>${titleOf(r.points)}</small></span><span class="vg-pts">${r.points}<small>✔${r.right} ✘${r.wrong}</small></span></li>`).join("")}</ol>` : `<div class="vg-note">لسه مفيش لاعبين. اكتب اسمك والعب أول حالة.</div>`}
-          <p class="vg-note vg-honest">${shared === null ? "⏳ بنجيب الترتيب المشترك…" : shared ? "🌍 ترتيب مشترك مع كل اللي بيلعبوا. ⚠ الأسماء والنقط ظاهرة للكل، وأي حد ممكن يكتب نقط مش حقيقية." : "⚠ مقدرناش نوصل للترتيب المشترك دلوقتي، فده ترتيب جهازك بس (هيتحدث لما النت يرجع)."}</p>
+          <p class="vg-note vg-honest">${shared === null ? "⏳ بنجيب الترتيب المشترك…" : shared ? "🌍 ترتيب مشترك مع كل اللي بيلعبوا. الأسماء والنقط ظاهرة للكل." : "⚠ مقدرناش نوصل للترتيب المشترك دلوقتي، فده ترتيب جهازك بس (هيتحدث لما النت يرجع)."}</p>
           <button class="vg-big ghost" data-act="home">رجوع</button>
         </div>
       </div>`;
