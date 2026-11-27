@@ -1087,9 +1087,14 @@ function mountGame(root, CASES, PROFILES, opts) {
   }
   function titleOf(points) { const n = Math.floor(points / 100); return n < 1 ? "طبيب تحت التدريب 🐣" : TITLES[Math.min(n, TITLES.length) - 1]; }
 
-  function render() { render0(); addCredit(); }
+  function render() { render0(); ensureCredit(); }
   const FONT = {M:[17,27,21,17,17,17,17],a:[0,0,14,1,15,17,15],d:[1,1,13,19,17,19,13],e:[0,0,14,17,31,16,14],b:[16,16,22,25,17,25,22],y:[0,0,17,17,15,1,14],E:[31,16,16,30,16,16,31],l:[12,4,4,4,4,4,14],r:[0,0,22,25,16,16,16],' ':[0,0,0,0,0,0,0]};
-  function addCredit() {
+  let creditCv = null, creditObs = null;
+  function ensureCredit() {
+    if (!creditCv) { creditCv = makeCredit(); creditObs = new MutationObserver(() => { if (root.lastElementChild !== creditCv) { creditObs.disconnect(); root.appendChild(creditCv); creditObs.observe(root, { childList: true }); } }); creditObs.observe(root, { childList: true }); }
+    if (root.lastElementChild !== creditCv) root.appendChild(creditCv);
+  }
+  function makeCredit() {
     const txt = 'Made by El dealer', S = 3;
     const cv = document.createElement('canvas');
     cv.width = (txt.length * 6) * S; cv.height = 7 * S;
@@ -1097,7 +1102,7 @@ function mountGame(root, CASES, PROFILES, opts) {
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', txt);
     const c = cv.getContext('2d'); c.fillStyle = '#ffd24a';
     [...txt].forEach((ch, i) => { (FONT[ch] || FONT[' ']).forEach((row, y) => { for (let x = 0; x < 5; x++) if (row & (16 >> x)) c.fillRect((i * 6 + x) * S, y * S, S, S); }); });
-    root.appendChild(cv);
+    return cv;
   }
   function render0() {
     if (state.screen === "title") return renderTitle();
@@ -1395,7 +1400,7 @@ function mountGame(root, CASES, PROFILES, opts) {
 
   root.__vg = { state };
   render();
-  return function stop() { clearInterval(timer); root.innerHTML = ""; };
+  return function stop() { clearInterval(timer); if (creditObs) creditObs.disconnect(); root.innerHTML = ""; };
 }
 
 mountGame(document.getElementById('app'), CASES, PROFILES, {gen: makeGenerator(CASES, PROFILES)});
