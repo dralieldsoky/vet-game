@@ -1,0 +1,1402 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دكتور بيطري - Veterinary Parasitology Game</title>
+<style>html,body{margin:0;background:#1b1f3b}.vg-root { --vg-bg: #1b1f3b; --vg-panel: #2d3561; --vg-cream: #fff4d6; --vg-ink: #1b1f3b; --vg-acc: #ffcf4a; --vg-ok: #3fbf6a; --vg-bad: #e0544e;
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif; background: var(--vg-bg); color: #fff; min-height: 100vh; padding: 12px 10px 40px; box-sizing: border-box; }
+.vg-root *, .vg-root *::before, .vg-root *::after { box-sizing: border-box; }
+.vg-wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.vg-title { margin: 6px 0 0; text-align: center; font-size: 30px; color: var(--vg-acc); text-shadow: 3px 3px 0 #000; letter-spacing: 1px; }
+.vg-sub { margin: 0; text-align: center; font-family: "Courier New", monospace; color: #9fb0ff; font-size: 13px; }
+.vg-scene { border: 4px solid #000; box-shadow: 0 0 0 4px var(--vg-panel); background: #000; line-height: 0; margin: 4px; }
+.vg-canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.vg-panel { background: var(--vg-panel); border: 4px solid #000; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.vg-label { color: var(--vg-acc); font-weight: bold; font-size: 15px; }
+.vg-row { display: flex; gap: 10px; } .vg-row.wrap { flex-wrap: wrap; }
+.vg-pick, .vg-chip { flex: 1; min-height: 48px; font: inherit; font-weight: bold; color: #fff; background: #3b4580; border: 3px solid #000; cursor: pointer; padding: 6px 8px; }
+.vg-chip { flex: 1 1 40%; min-height: 44px; font-size: 14px; }
+.vg-pick.on, .vg-chip.on { background: var(--vg-acc); color: var(--vg-ink); box-shadow: inset 0 -4px 0 #c99a1c; }
+.vg-big { min-height: 54px; font: inherit; font-size: 18px; font-weight: bold; color: var(--vg-ink); background: var(--vg-acc); border: 4px solid #000; box-shadow: 0 4px 0 #000; cursor: pointer; padding: 8px 12px; }
+.vg-big:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+.vg-big.alt { background: #7fd3ff; } .vg-big.ghost { background: #3b4580; color: #fff; }
+.vg-note { margin: 0; font-size: 13px; line-height: 1.6; color: #cfd6ff; }
+.vg-hud { display: flex; justify-content: space-between; align-items: center; background: var(--vg-panel); border: 4px solid #000; padding: 8px 12px; font-weight: bold; font-size: 15px; }
+.vg-lvl { padding: 2px 10px; border: 3px solid #000; font-size: 13px; color: var(--vg-ink); font-family: "Courier New", monospace; }
+.vg-lvl.l1 { background: #7fe39a; } .vg-lvl.l2 { background: #ffd35a; } .vg-lvl.l3 { background: #ff8a80; }
+.vg-bubble { background: var(--vg-cream); color: var(--vg-ink); border: 4px solid #000; padding: 10px 12px; position: relative; }
+.vg-who { font-size: 12px; font-weight: bold; color: #8a5a2b; margin-bottom: 4px; }
+.vg-say { font-size: 17px; line-height: 1.7; }
+.vg-file { background: #e8f1ff; color: var(--vg-ink); border: 4px solid #000; padding: 10px 12px; font-family: "Courier New", ui-monospace, monospace; }
+.vg-ftitle { font-weight: bold; font-size: 12px; color: #3b4580; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase; }
+.vg-file p { margin: 0; font-size: 14px; line-height: 1.55; }
+.vg-q { font-weight: bold; font-size: 16px; color: var(--vg-acc); font-family: "Courier New", monospace; padding: 2px 4px; }
+.vg-opts { display: flex; flex-direction: column; gap: 8px; }
+.vg-opt { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 52px; padding: 8px 10px; font: inherit; font-size: 15px; font-weight: bold; color: var(--vg-ink); background: #fff; border: 4px solid #000; box-shadow: 0 4px 0 #000; cursor: pointer; width: 100%; }
+.vg-opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+.vg-key { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; background: var(--vg-acc); border: 3px solid #000; font-family: "Courier New", monospace; }
+.vg-opt.right { background: #b9f5c9; border-color: #0e6b30; box-shadow: 0 4px 0 #0e6b30; }
+.vg-opt.wrong { background: #ffc4bf; border-color: #8c1d18; box-shadow: 0 4px 0 #8c1d18; }
+.vg-opt.dim { opacity: .55; }
+.vg-opt:disabled { cursor: default; }
+.vg-result { background: var(--vg-panel); border: 4px solid #000; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.vg-result.good { border-color: var(--vg-ok); } .vg-result.bad { border-color: var(--vg-bad); }
+.vg-msg { font-size: 18px; font-weight: bold; color: var(--vg-acc); }
+.vg-ans { background: #1b1f3b; padding: 8px 10px; font-size: 14px; line-height: 1.7; border: 3px solid #000; }
+.vg-why { margin: 0; font-size: 14px; line-height: 1.6; color: #e6eaff; }
+.vg-prof { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vg-prof th { text-align: left; vertical-align: top; width: 34%; padding: 5px 6px; color: var(--vg-acc); border-top: 1px solid #4a5497; }
+.vg-prof td { padding: 5px 6px; border-top: 1px solid #4a5497; color: #fff; line-height: 1.45; }
+.vg-flag { margin: 0; font-size: 13px; color: #ffd98a; background: #4a3b10; border: 2px solid #000; padding: 6px 8px; line-height: 1.5; }
+.vg-src { margin: 0; font-size: 12px; color: #9fb0ff; }
+.vg-score { font-size: 28px; font-weight: bold; text-align: center; color: var(--vg-acc); }
+.vg-rank { text-align: center; font-size: 18px; font-weight: bold; }
+.vg-miss { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.vg-miss li { background: #1b1f3b; border: 3px solid #000; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.vg-miss li span { color: #9fb0ff; }
+.vg-root bdi { unicode-bidi: isolate; }
+
+.vg-input { width: 100%; min-height: 46px; font: inherit; font-size: 17px; padding: 6px 10px; border: 3px solid #000; background: #fff4d6; color: #1b1f3b; }
+.vg-fin { font: inherit; font-size: 12px; font-weight: bold; padding: 4px 8px; background: #3b4580; color: #fff; border: 3px solid #000; cursor: pointer; }
+.vg-rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.vg-rank-list li { display: flex; align-items: center; gap: 10px; background: #1b1f3b; border: 3px solid #000; padding: 8px 10px; }
+.vg-rank-list li:first-child { background: #4a3b10; border-color: var(--vg-acc); }
+.vg-pos { font-family: "Courier New", monospace; font-weight: bold; color: var(--vg-acc); width: 26px; }
+.vg-pname { flex: 1; display: flex; flex-direction: column; font-weight: bold; }
+.vg-pname small, .vg-pts small { font-weight: normal; color: #9fb0ff; font-size: 11px; }
+.vg-pts { display: flex; flex-direction: column; align-items: flex-end; font-weight: bold; color: var(--vg-acc); font-size: 18px; }
+.vg-honest { color: #ffd98a; background: #4a3b10; border: 2px solid #000; padding: 6px 8px; }
+</style></head>
+<body><div id="app"></div>
+<script>
+// ============ بيانات اللعبة (ملف بسيط للتعديل) ============
+// كل المعلومات من محاضرات الباراسيتولوجي (Lec 1-8 + الأسئلة المحلولة + السلايدات).
+// لإضافة حالة جديدة: انسخ أي حالة في CASES وعدّل. ولو الطفيل جديد ضيفه في PROFILES.
+//
+// حقول الحالة:
+//   animal   : hen | goose | pigeon | dog | puppy | cat | kitten | cow | calf | sheep | horse | foal | pig | fox | wolf | rabbit | rat
+//   farmer   : رقم من 0 لـ 14 (شكل الشخص: فلاحين 0-7 / ناس من المدينة وغيرهم 8-14) أو null لو الحيوان البري جاي بنفسه (وساعتها speaker = اسم المتكلم)
+//   level    : 1 سهل | 2 متوسط | 3 صعب
+//   say      : كلام الفلاح بالعربي
+//   history  : نص الحالة بالإنجليزي (العمر، الأكل، المكان، الفحص، التشريح)
+//   parasite : { answer, wrong:[3] }   (لازم answer يكون له بروفايل في PROFILES)
+//   treatment: { answer, wrong:[3] }
+//   why      : سبب الإجابة بالإنجليزي (الدليل)
+//   flag     : (اختياري) ملاحظة لو العلاج مش مكتوب صراحة في المحاضرة
+//   source   : المصدر في ملفات المحاضرات
+
+// بروفايل كل طفيل: يظهر بعد كل حالة للمراجعة
+const PROFILES = {
+  "Fasciola hepatica": { disease: "Fascioliasis (liver fluke)", def: "Cattle, sheep, goats", inter: "Lymnaea truncatula (snail)", site: "Bile ducts / liver", stage: "Metacercaria on aquatic plants", signs: "Chronic: anemia, weight loss, bottle jaw; acute: liver hemorrhage, sudden death; black disease complication" },
+  "Fasciola gigantica": { disease: "Fascioliasis (liver fluke)", def: "Cattle, buffalo, sheep, goats", inter: "Lymnaea cailliaudi (snail)", site: "Bile ducts / liver", stage: "Metacercaria on aquatic plants", signs: "Same as F. hepatica; no prominent shoulders, long narrow body, T/Y-shaped caeca" },
+  "Dicrocoelium dendriticum": { disease: "Dicrocoeliasis (lancet liver fluke)", def: "Sheep, cattle, goats", inter: "1st: land snail, 2nd: ants", site: "Bile ducts and gallbladder", stage: "Metacercaria in ants", signs: "Usually mild; heavy: cirrhosis, bile duct thickening, anemia, emaciation" },
+  "Heterophyes heterophyes": { disease: "Heterophyiasis", def: "Dogs, cats, fish-eating mammals, man", inter: "1st: Pirenella conica (snail), 2nd: fish (mullet, tilapia)", site: "Small intestine", stage: "Encysted metacercaria in fish muscle", signs: "Chronic diarrhea, colic, emaciation" },
+  "Echinocasmus perfoliatus": { disease: "Echinostomiasis", def: "Dogs, cats, fish-eating animals", inter: "Snail, then snail or fish", site: "Small intestine", stage: "Metacercaria", signs: "Acute mucosal enteritis, chronic diarrhea" },
+  "Echinostoma revolutum": { disease: "Echinostomiasis", def: "Birds (ducks), fish-eating animals", inter: "Snails (Lymnaea, Planorbis, Physa, Fossaria), 2nd: snails, mussels, frogs", site: "Caecum and rectum (intestine)", stage: "Metacercaria", signs: "Severe enteritis; head collar with 37 spines" },
+  "Gastrodiscus aegyptiacus": { disease: "Gastrodiscoidiasis (Paramphistomatidae)", def: "Equines (horse)", inter: "Snail (e.g. Cleopatra)", site: "Small and large intestine", stage: "Metacercaria", signs: "Colic, watery diarrhea, weakness; disc-shaped pink fluke" },
+  "Paramphistomum spp. (immature)": { disease: "Acute paramphistomiasis", def: "Cattle, buffalo, sheep, goats", inter: "Freshwater snail", site: "Immature: duodenum and ileum mucosa", stage: "Metacercaria", signs: "Watery fetid diarrhea, anorexia, anemia, up to 90% mortality in young; fecal egg negative" },
+  "Paramphistomum cervi": { disease: "Chronic paramphistomiasis (rumen flukes)", def: "Cattle, buffalo, sheep, goats", inter: "Freshwater snail", site: "Adult: rumen and reticulum papillae", stage: "Metacercaria", signs: "Poor digestion, low milk yield, unthriftiness" },
+  "Schistosoma bovis": { disease: "Bovine schistosomiasis", def: "Cattle, sheep, goats", inter: "Bulinus truncatus / B. contortus (snail)", site: "Mesenteric veins and liver", stage: "Furcocercous cercaria (skin penetration)", signs: "Microcytic hypochromic anemia, emaciation, diarrhea, poor growth; eggs in feces" },
+  "Taenia multiceps (Coenurus cerebralis)": { disease: "Coenurosis (Gid / Staggers)", def: "Dogs", inter: "Sheep, cattle (CNS)", site: "Larva (Coenurus cerebralis) in brain / spinal cord", stage: "Egg ingested with food contaminated by dog feces", signs: "Circling, staggering, blindness, paralysis; skull softening" },
+  "Taenia solium": { disease: "Taeniasis / cysticercosis", def: "Man", inter: "Pigs (Cysticercus cellulosae)", site: "Adult: human intestine; cysts in pig muscles", stage: "Cysticercus in undercooked pork", signs: "Pigs: inapparent; no effective drug kills cysticerci in pigs" },
+  "Dipylidium caninum": { disease: "Double-pore tapeworm infection", def: "Dog, cat (man accidentally)", inter: "Fleas and dog louse", site: "Small intestine", stage: "Cysticercoid in flea", signs: "Chronic enteritis, anal pruritus (scooting), gravid segments in feces" },
+  "Echinococcus granulosus": { disease: "Hydatid disease (cystic echinococcosis)", def: "Dogs, foxes, wolves", inter: "Ruminants, pigs (man accidentally, dead end)", site: "Adult: dog small intestine; hydatid cyst in liver and lungs", stage: "Egg, then unilocular hydatid cyst", signs: "Cysts in liver/lungs; dogs infected by eating cysts in offal" },
+  "Anoplocephala perfoliata": { disease: "Equine tapeworm infection", def: "Horses, mules, donkeys", inter: "Oribatid mites", site: "Ileocaecal junction, cecum, colon", stage: "Cysticercoid in mite", signs: "Ulceration, colic, obstruction, perforation, peritonitis" },
+  "Anoplocephala magna": { disease: "Equine tapeworm infection", def: "Horses, mules, donkeys", inter: "Oribatid mites", site: "Jejunum / small intestine", stage: "Cysticercoid in mite", signs: "Catarrhal or hemorrhagic enteritis, perforation, anemia, weakness; 30-80 cm" },
+  "Moniezia expansa": { disease: "Moniezia infection", def: "Sheep and goats (cattle occasionally)", inter: "Oribatid mites", site: "Small intestine", stage: "Cysticercoid in mite", signs: "Young ruminants, warm months: digestive disturbance, poor growth; triangular eggs" },
+  "Moniezia benedeni": { disease: "Moniezia infection", def: "Cattle", inter: "Oribatid mites", site: "Small intestine", stage: "Cysticercoid in mite", signs: "Digestive disturbance and poor growth in young; wider than M. expansa; continuous band of interproglottidal glands" },
+  "Davainea proglottina": { disease: "Minute tapeworm infection", def: "Chicken, turkey, guinea fowl, pigeons", inter: "Slugs, land snails (also beetles, flies)", site: "Duodenum / small intestine (embedded in mucosa)", stage: "Cysticercoid in slug or snail", signs: "Nodules, hemorrhagic enteritis, emaciation, slow movement, paralysis, death" },
+  "Raillietina echinobothrida": { disease: "Nodular tapeworm disease", def: "Chickens", inter: "Ants, beetles, horse flies", site: "Small intestine", stage: "Cysticercoid in insect", signs: "Granuloma at attachment, catarrhal hyperplastic enteritis, weight loss, drop in egg production" },
+  "Raillietina tetragona": { disease: "Raillietina infection", def: "Chicken, turkey, domestic birds", inter: "Ants", site: "Small intestine (posterior half)", stage: "Cysticercoid in ants", signs: "Large caseous nodules, weight loss, drop in egg production, diarrhea, anemia" },
+  "Cotugnia digonopora": { disease: "Cotugnia infection", def: "Fowls, ducks, pigeons", inter: "House flies, beetles (life cycle unknown / rarely reported)", site: "Small intestine", stage: "Cysticercoid in insect", signs: "Light infection: symptomless; heavy: catarrhal enteritis" },
+  "Hymenolepis lanceolata": { disease: "Avian hymenolepiasis", def: "Ducks, geese", inter: "Freshwater crustacea (Copepoda: Cyclops)", site: "Small intestine", stage: "Cysticercoid", signs: "Mild enteric signs, rarely clinical; large worm up to 130 mm" },
+  "Hymenolepis carioca": { disease: "Avian hymenolepiasis", def: "Chicken, turkey", inter: "Floor / dung beetles, house flies, termites", site: "Small intestine", stage: "Cysticercoid", signs: "Mild pathogenicity: enteritis, diarrhea, malaise in severe infection; thread-like 8 cm worm" },
+  "Taenia pisiformis": { disease: "Taenia infection", def: "Dogs", inter: "Rabbits (Cysticercus pisiformis, grape-like bunch)", site: "Small intestine", stage: "Cysticercus pisiformis", signs: "Adult about 200 cm; larvae in a grape-bunch cluster in the rabbit" },
+  "Taenia taeniaeformis": { disease: "Taenia infection", def: "Cats", inter: "Rats, mice, sometimes rabbits", site: "Small intestine", stage: "Cysticercus fasciolaris (strobilocercus)", signs: "Adult about 60 cm" },
+  "Taenia hydatigena": { disease: "Taenia infection", def: "Dogs", inter: "Ruminants, pigs", site: "Small intestine", stage: "Cysticercus tenuicollis", signs: "Larval cysts in the intermediate host" },
+  "Taenia serialis": { disease: "Coenurosis (subcutaneous)", def: "Dogs", inter: "Rabbits (man accidentally)", site: "Small intestine; larva in subcutaneous tissue", stage: "Coenurus serialis (scolices in lines)", signs: "Adult about 70 cm" },
+  "Ascaris suum": { disease: "Ascariasis in pigs", def: "Pigs", inter: "None (beetles, earthworms are paratenic)", site: "Small intestine", stage: "Embryonated egg (L3), hepatic-lung migration", signs: "Milk spots in liver, pneumonia, obstruction, enteritis; greatest cause of economic loss in swine" },
+  "Parascaris equorum": { disease: "Ascariasis in equines", def: "Horses and foals", inter: "None", site: "Small intestine", stage: "Embryonated egg, hepatic-lung migration", signs: "Foals: coughing, nasal discharge, colic, obstruction, rupture, weight loss" },
+  "Neoascaris vitulorum": { disease: "Neoascariasis (Toxocara vitulorum)", def: "Calves, buffalo calves", inter: "None (direct, infection through colostrum and milk)", site: "Small intestine", stage: "Larvated egg (L2/L3)", signs: "Diarrhea, colic, obstruction, emaciation, death in heavy infection" },
+  "Toxocara canis": { disease: "Toxocariasis", def: "Dogs, other carnivores", inter: "Paratenic: mice, birds, humans", site: "Small intestine", stage: "Embryonated egg with L3", signs: "Puppies: pot belly, diarrhea, pneumonia, obstruction; prenatal, transmammary, egg and paratenic routes; zoonotic (VLM)" },
+  "Toxocara cati": { disease: "Toxocariasis", def: "Cats only", inter: "Paratenic: mice, chickens, earthworms, cockroaches", site: "Small intestine", stage: "Embryonated egg with L3", signs: "Kittens infected mainly by milk; no prenatal infection; arrow-head anterior end" },
+  "Toxascaris leonina": { disease: "Toxascariasis", def: "Dogs, cats, foxes", inter: "Paratenic: mice, rodents, chickens", site: "Small intestine", stage: "Embryonated egg with L2", signs: "Mild; no significant migration, no prenatal or transmammary infection; lancet-like anterior end; smooth-shelled egg" },
+  "Ascaridia galli": { disease: "Ascaridiasis of poultry", def: "Chickens (fowl)", inter: "None (direct cycle)", site: "Small intestine", stage: "Embryonated egg ingested", signs: "Weight depression, reduced egg production, death from intestinal blockage in heavy infection" },
+  "Diphyllobothrium latum": { disease: "Diphyllobothriasis (broad fish tapeworm)", def: "Dogs, cats, man", inter: "1st: Cyclops (copepod), 2nd: freshwater fish", site: "Small intestine", stage: "Plerocercoid in fish muscle", signs: "GI signs, vomiting, vitamin B12 deficiency anemia; operculated eggs" }
+};
+
+const CASES = [
+  // ---------- سهل ----------
+  { id: 1, animal: "sheep", farmer: 10, level: 1,
+    say: "يا دكتور، الغنم بتاعتي بترعى على حرف الترعة والمية واقفة عندنا في المصرف. بقت بتخِس وخاملة، وتحت الدقن منفوخ زي القربة، ربنا يستر.",
+    history: "Flock of sheep on wet pasture along an irrigation canal (tir'a) and drain (masraf), infested with Lymnaea snails. Progressive weight loss, lethargy, severe anemia, jaundice and submandibular edema (bottle jaw). Necropsy of a dead ewe: hepatic fibrosis and leaf-like flukes in hyperplastic bile ducts.",
+    parasite: { answer: "Fasciola hepatica", wrong: ["Dicrocoelium dendriticum", "Paramphistomum cervi", "Schistosoma bovis"] },
+    treatment: { answer: "Triclabendazole", wrong: ["Praziquantel", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Wet pasture + Lymnaea snails + bottle jaw + flukes in bile ducts = chronic fascioliasis. Triclabendazole is active against immature and adult flukes; albendazole and closantel are weak on immature stages.",
+    source: "Lec 1-4 Fasciola; Case Study 1 (solved questions)" },
+  { id: 2, animal: "cat", farmer: 3, level: 1,
+    say: "القطة بتاعتنا هنا في الدلتا يا دكتور، بنطعمها بوري وبلطي نيّ من السوق. عندها إسهال بقاله شهور ومغص، وبقت جلد على عضم.",
+    history: "Domestic cat in the Nile Delta fed raw unpasteurized mullet (Mugil) and tilapia. Severe chronic diarrhea, abdominal colic, emaciation. Histopathology: minute pear-shaped flukes between intestinal villi.",
+    parasite: { answer: "Heterophyes heterophyes", wrong: ["Echinostoma revolutum", "Dipylidium caninum", "Diphyllobothrium latum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Raw brackish/freshwater fish (second intermediate host) in the Delta + minute pear-shaped fluke = Heterophyes. Praziquantel is the drug of choice (cats up to 2 kg: half tablet; not under 6 weeks old).",
+    source: "Lec 1-4 Heterophyes; Case Study 3" },
+  { id: 3, animal: "dog", farmer: 8, level: 1,
+    say: "يا دكتور الكلب بتاعي بيجرّ ورَاه على الأرض وجسمه ضعيف، والبراغيت مغرّقاه. وبلاقي حاجات صغيرة زي حبة الرز بتخرج من وراه.",
+    history: "Dog with anal pruritus (scooting), emaciation and occasional hemorrhagic enteritis. Heavy flea infestation. Gravid proglottids are found around the anus and in feces.",
+    parasite: { answer: "Dipylidium caninum", wrong: ["Taenia pisiformis", "Toxocara canis", "Echinococcus granulosus"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Fleas / dog louse are the intermediate host. Gravid segments creep out of the anus (scooting). Praziquantel plus flea control.",
+    source: "Lec 5-8 Dipylidium caninum" },
+  { id: 4, animal: "pig", farmer: 1, level: 1,
+    say: "الخنازير الصغيرة بتاعتي بتكُح ومبتكبرش يا دكتور. الراجل في المجزر قالي لقوا لُطَع بيضا على الكبد.",
+    history: "Young pigs: coughing and poor growth. At slaughter, white foci (milk spots) on the liver surface and hemorrhagic lung lesions.",
+    parasite: { answer: "Ascaris suum", wrong: ["Neoascaris vitulorum", "Toxocara canis", "Parascaris equorum"] },
+    treatment: { answer: "Albendazole", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Milk spots = migrating Ascaris suum larvae (hepatic-lung migration). Treatment: albendazole, ivermectin or levamisole.",
+    source: "Lec 5-8 Ascarididae table and A. suum" },
+  { id: 5, animal: "sheep", farmer: 4, level: 1,
+    say: "الخرفان بتوعي عندها سنة يا دكتور، بتلف وتدور في دايرة ناحية الشمال وبتتكعبل. والكلاب عندنا بناكلها روس الخرفان نيّة بعد الدبح.",
+    history: "Several 1-year-old sheep: severe loss of balance, continuous circling to the left, stumbling. Palpation of the left parietal bone: local softening of the skull.",
+    parasite: { answer: "Taenia multiceps (Coenurus cerebralis)", wrong: ["Echinococcus granulosus", "Taenia hydatigena", "Taenia serialis"] },
+    treatment: { answer: "Surgical removal of the cyst (if on brain surface)", wrong: ["Praziquantel", "Triclabendazole", "Piperazine"] },
+    why: "Dogs fed raw sheep heads complete the cycle. Circling + skull softening = Gid (staggers). Surgery is possible only when the cyst is on the brain surface; many cases have no treatment.",
+    source: "Clinical Case 4 (Cestodes questions); Lec 1-4 Coenurosis" },
+  { id: 6, animal: "cow", farmer: 2, level: 1,
+    say: "بقرتي بترعى على شط الترعة وبتشرب منها يا دكتور. وعِجلها الصغير بقى مهزول وشاحب وعنده إسهال.",
+    history: "Cattle grazing near freshwater habitats with Bulinus truncatus snails: chronic emaciation, poor growth, diarrhea and severe microcytic hypochromic iron-deficiency anemia.",
+    parasite: { answer: "Schistosoma bovis", wrong: ["Paramphistomum cervi", "Fasciola gigantica", "Neoascaris vitulorum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Oxyclozanide + Levamisole", "Triclabendazole", "Piperazine"] },
+    why: "Bulinus snails + microcytic hypochromic anemia = Schistosoma bovis (blood fluke in mesenteric veins). Praziquantel is preferred; dying worms can cause complications.",
+    source: "Lec 1-4 Schistosoma bovis; Case Study 8" },
+  { id: 7, animal: "hen", farmer: 5, level: 1,
+    say: "الفراخ بقت بطيئة يا دكتور ونَفَسها تقيل، ومنها اللي بتشِلّ وبتموت. الأرض في الحوش ندية والحلزون والبزاق مالي المكان.",
+    history: "Chickens on damp ground with slugs and land snails: slow movement, difficult breathing, paralysis and death. Necropsy: nodules and hemorrhagic enteritis in the duodenum; minute worm (less than 5 mm) embedded in the mucosa.",
+    parasite: { answer: "Davainea proglottina", wrong: ["Raillietina tetragona", "Ascaridia galli", "Hymenolepis carioca"] },
+    treatment: { answer: "Fenbendazole (benzimidazole in feed or water)", wrong: ["Praziquantel + Pyrantel tartrate", "Triclabendazole", "Oxyclozanide + Levamisole"] },
+    why: "Slugs and snails are the intermediate host; the worm is embedded in the duodenal mucosa. Benzimidazoles (albendazole, fenbendazole) or niclosamide/praziquantel work. Warning from the lecture: praziquantel with pyrantel tartrate is toxic for chickens.",
+    source: "Lec 5-8 Poultry cestodes: Davainea" },
+  { id: 8, animal: "puppy", farmer: 9, level: 1,
+    say: "يا دكتور الجرو عنده شهرين، بطنه منفوخة وعنده إسهال وبيكُح. والكلبة أمه كان عندها ديدان.",
+    history: "2-month-old puppy: pot belly, diarrhea, cough. Fecal exam: subglobular thick-shelled eggs, 85 x 75 micrometers, finely pitted albuminous layer.",
+    parasite: { answer: "Toxocara canis", wrong: ["Toxocara cati", "Toxascaris leonina", "Dipylidium caninum"] },
+    treatment: { answer: "Albendazole or Mebendazole", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Puppies get T. canis prenatally (transplacental), through milk, by eggs and by paratenic hosts. Anthelmintics such as albendazole or mebendazole. Zoonotic (visceral larva migrans).",
+    source: "Lec 5-8 Toxocara canis" },
+
+  // ---------- متوسط ----------
+  { id: 9, animal: "cow", farmer: 0, level: 2,
+    say: "البقرة بتاكل من مرعى ناشف مليان نمل يا دكتور. بتخِس وهضمها تعبان وشكلها شاحب شوية.",
+    history: "Adult cattle on dry pasture with land snails and ants: chronic emaciation, digestive disturbance, mild anemia. At slaughter: thickened bile ducts and small lancet-shaped flukes (6-10 mm) in the gallbladder and bile ducts.",
+    parasite: { answer: "Dicrocoelium dendriticum", wrong: ["Fasciola hepatica", "Fasciola gigantica", "Gastrodiscus aegyptiacus"] },
+    treatment: { answer: "Albendazole (higher dose than for Fasciola)", wrong: ["Oxyclozanide + Levamisole", "Piperazine", "Surgical removal of the cyst (if on brain surface)"] },
+    why: "Two intermediate hosts (land snail then ant) and dry pasture. Albendazole (15-20 mg/kg), netobimin or praziquantel (50 mg/kg), often at higher doses than Fasciola.",
+    source: "Lec 1-4 Dicrocoelium; Case Study 2" },
+  { id: 10, animal: "goose", farmer: 11, level: 2,
+    say: "البط بتاعي بيعوم في البِركة اللي جنب المصرف يا دكتور، فيها قواقع وبلح بحر وضفادع. وعنده إسهال فيه دم وبقى نحيف وضعيف جامد.",
+    history: "Domestic ducks foraging in a village pond beside a drain (masraf) with Lymnaea and Planorbis snails, mussels and frogs: severe bloody diarrhea, emaciation, weakness. Necropsy: flukes attached to the mucosa of the caecum and rectum.",
+    parasite: { answer: "Echinostoma revolutum", wrong: ["Echinocasmus perfoliatus", "Heterophyes heterophyes", "Hymenolepis lanceolata"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Resorantel"] },
+    why: "Birds are final hosts; snails then mussels/frogs are the intermediate hosts. Head collar with 37 spines. Praziquantel.",
+    source: "Case Study 5; Lec 1-4 Echinostomatidae; Trematode sec 2 slides" },
+  { id: 11, animal: "horse", farmer: 4, level: 2,
+    say: "الحصان بتاعي بيرعى جنب الترعة اللي فيها قواقع يا دكتور. بيجيله مغص كل شوية وإسهال زي المية، وبقى هزيل خالص.",
+    history: "Horse pastured near freshwater canals with Cleopatra cyclostomoides snails: recurrent colic, watery diarrhea, progressive weakness. Autopsy: disk-shaped pink trematodes (family Paramphistomatidae) on the mucosa of the small and large intestine.",
+    parasite: { answer: "Gastrodiscus aegyptiacus", wrong: ["Paramphistomum cervi", "Carmyerius gregarius", "Fasciola hepatica"] },
+    treatment: { answer: "Oxyclozanide + Levamisole", wrong: ["Praziquantel", "Triclabendazole", "Piperazine"] },
+    why: "Equine paramphistome with a disc-shaped posterior part and a cone-shaped anterior part, living in the intestine. Oxyclozanide + levamisole or albendazole.",
+    source: "Case Study 6; Trematode sec 2 slides (Gastrodiscus)" },
+  { id: 12, animal: "calf", farmer: 2, level: 2,
+    say: "العجول الصغيرة بتوعي بترعى على ضفة الترعة يا دكتور. فجأة جالها إسهال زي المية وريحته وحشة وبقت خاملة، وبتموت بسرعة.",
+    history: "Young calves pastured along the banks of an irrigation canal (tir'a): sudden severe watery fetid diarrhea, anorexia, extreme lethargy, mortality up to 90%. Fecal egg flotation is negative. Necropsy: thousands of tiny immature flukes deeply embedded in the duodenal and ileal mucosa.",
+    parasite: { answer: "Paramphistomum spp. (immature)", wrong: ["Fasciola hepatica", "Schistosoma bovis", "Neoascaris vitulorum"] },
+    treatment: { answer: "Oxyclozanide + Levamisole", wrong: ["Triclabendazole", "Praziquantel", "Piperazine"] },
+    why: "Immature flukes damage the intestine before eggs appear, so flotation is negative. Oxyclozanide + levamisole works on all stages (alternatives: resorantel, albendazole, niclosamide).",
+    source: "Lec 1-4 Paramphistomatidae; Case Study 7" },
+  { id: 13, animal: "cow", farmer: 6, level: 2,
+    say: "الجاموسة بتاعتي بتتمرغ في المصرف وبتشرب منه يا دكتور. اللبن قِلّ وهضمها مش مظبوط وشكلها تعبانة.",
+    history: "Adult water buffalo grazing and wallowing in a village drain (masraf) with Lymnaea snails: chronic digestive inefficiency, reduced milk yield, unthriftiness. At slaughter: small conical pink flukes adhering to rumen and reticulum papillae.",
+    parasite: { answer: "Paramphistomum cervi", wrong: ["Fasciola gigantica", "Gastrodiscus aegyptiacus", "Dicrocoelium dendriticum"] },
+    treatment: { answer: "Oxyclozanide + Levamisole", wrong: ["Triclabendazole", "Praziquantel", "Piperazine"] },
+    why: "Adults live in the rumen (rumen fluke); conical, not leaf-shaped. Oxyclozanide + levamisole, or albendazole.",
+    source: "Case Study 10; Lec 1-4 Paramphistomatidae" },
+  { id: 14, animal: "dog", farmer: 14, level: 2,
+    say: "كلب الصيد بتاعي بياكل سمك نيّ من الصيادين على النيل يا دكتور. عنده التهاب جامد في المصارين وإسهال مزمن.",
+    history: "Hunting dog frequently fed raw freshwater fish: acute mucosal enteritis and chronic diarrhea. Postmortem: tiny flukes in the small intestine with a head collar carrying 24 collar spines, interrupted dorsally.",
+    parasite: { answer: "Echinocasmus perfoliatus", wrong: ["Echinostoma revolutum", "Heterophyes heterophyes", "Dicrocoelium dendriticum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Head collar = Echinostomatidae; here the case key gives Echinocasmus (E. revolutum has 37 spines per the slides). Praziquantel 5 mg/kg single dose (up to 20 mg/kg).",
+    flag: "The 24 collar spines detail is in the case question; the lecture slides only give 37 spines for E. revolutum.",
+    source: "Case Study 4; Lec 1-4 Echinostomatidae" },
+  { id: 15, animal: "hen", farmer: 7, level: 2,
+    say: "الفراخ بتاعتي وِزنها بينزل وبيضها قِلّ يا دكتور، وفيها إسهال وأنيميا. بتلقط نمل وخنافس من الأرض في الحوش.",
+    history: "Laying hens: weight loss, drop in egg production, diarrhea, anemia. Necropsy: granulomas (nodules) at the attachment site and catarrhal hyperplastic enteritis with eosinophilic infiltration. Rostellum large with about 200 hooks in 2 rows.",
+    parasite: { answer: "Raillietina echinobothrida", wrong: ["Raillietina tetragona", "Cotugnia digonopora", "Davainea proglottina"] },
+    treatment: { answer: "Albendazole or Fenbendazole", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Surgical removal of the cyst (if on brain surface)"] },
+    why: "Ants and beetles are intermediate hosts. R. echinobothrida causes nodular tapeworm disease (200 hooks in 2 rows; R. tetragona has 90-100 hooks in one row).",
+    source: "Lec 5-8 Raillietina" },
+  { id: 16, animal: "foal", farmer: 12, level: 2,
+    say: "المُهر بتاعنا عنده 4 شهور يا دكتور، عنده رشح وبيكُح ونَفَسه قليل ووزنه نازل، وجاله مغص جامد.",
+    history: "4-month-old foal: nasal discharge, coughing, reduced appetite, weight loss and acute colic. Fecal flotation: subglobular, brownish, thick-shelled eggs about 90-100 micrometers with a coarsely pitted albuminous layer.",
+    parasite: { answer: "Parascaris equorum", wrong: ["Anoplocephala perfoliata", "Toxocara canis", "Neoascaris vitulorum"] },
+    treatment: { answer: "Ivermectin", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Foal + cough (lung migration) + large pitted egg = Parascaris equorum. Ivermectin, moxidectin or fenbendazole (the lecture text also mentions carbon disulphide).",
+    source: "Lec 5-8 Parascaris; Assignment Group B Case Study 2" },
+  { id: 17, animal: "calf", farmer: 3, level: 2,
+    say: "العجل عنده أقل من 4 شهور يا دكتور، إسهال ومغص وبقى نحيف. أمه كانت حامل وهو بيرضع منها.",
+    history: "Calf under 4 months old: diarrhea, colic, emaciation. Feces: yellowish-grey subglobular thick-shelled eggs, 75-95 x 60-75 micrometers with finely pitted albuminous layer.",
+    parasite: { answer: "Neoascaris vitulorum", wrong: ["Toxocara canis", "Parascaris equorum", "Ascaris suum"] },
+    treatment: { answer: "Piperazine", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Infection mainly through colostrum and milk (transmammary), no migration damage. Piperazine, mebendazole or levamisole.",
+    source: "Lec 5-8 Neoascaris vitulorum" },
+  { id: 18, animal: "kitten", farmer: 13, level: 2,
+    say: "القطط الصغيرة بتاعتي بطنها كبيرة وضعيفة يا دكتور. ماما القطة بترضّعهم وكانت بتصطاد فيران.",
+    history: "Kittens with pot bellies. Queen is a keen mouse hunter and is nursing. Worm anterior end has broad cervical alae ending abruptly (arrow-head). Eggs with pitted surface, 65-75 micrometers.",
+    parasite: { answer: "Toxocara cati", wrong: ["Toxocara canis", "Toxascaris leonina", "Dipylidium caninum"] },
+    treatment: { answer: "Albendazole or Mebendazole", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Arrow-head = T. cati. Kittens are infected mainly through milk; no prenatal infection. Anthelmintics (albendazole, mebendazole).",
+    source: "Lec 5-8 Toxocara cati and comparison table" },
+  { id: 19, animal: "sheep", farmer: 11, level: 2,
+    say: "الحملان الصغيرة في الصيف مبتكبرش وهضمها تعبان يا دكتور. بشوف في الروث حلقات طويلة، والمرعى مليان عَتّ صغير في التراب.",
+    history: "Young lambs in warm months: digestive disturbance and poor growth. Heavy burden suspected. Worm is wide (up to 1.6 cm), up to 6 m long; triangular eggs; interproglottidal glands in a transverse row of discrete glands.",
+    parasite: { answer: "Moniezia expansa", wrong: ["Moniezia benedeni", "Avitellina centripunctata", "Stilesia hepatica"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Oribatid mites are the intermediate host. Triangular eggs and discrete glands = M. expansa (M. benedeni: cattle, continuous gland band).",
+    flag: "No drug is named specifically for Moniezia in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 5-8 Moniezia; Lec 1-4 cestode treatment" },
+  { id: 20, animal: "pig", farmer: 1, level: 2,
+    say: "الخنزير شكله زي الفل ومفيهوش أعراض يا دكتور. بس في المجزر لقوا حبوب صغيرة في اللحم، والعمال بيقضوا حاجتهم في الزريبة.",
+    history: "Pig apparently healthy. Meat inspection: small cysts (Cysticercus cellulosae) in muscles. Workers defecate near the pen.",
+    parasite: { answer: "Taenia solium", wrong: ["Taenia saginata", "Ascaris suum", "Echinococcus granulosus"] },
+    treatment: { answer: "No effective drug kills cysticerci in pigs (prevention + meat inspection)", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Pig is the intermediate host with inapparent signs. No drug kills cysticerci in pigs; control = treat infected people, meat inspection, avoid undercooked pork, sanitary pig rearing.",
+    source: "Lec 1-4 Taenia solium; Clinical Case 2" },
+  { id: 21, animal: "goose", farmer: 13, level: 2,
+    say: "الإوز بيشرب من بِركة فيها قشريات صغيرة يا دكتور. عنده إسهال خفيف وخلاص، مفيش حاجة واضحة.",
+    history: "Geese on a village pond (birka) fed by a canal, with copepods: mild diarrhea only. Worm is large: up to 130 mm long, 18 mm wide, with segments much broader than long.",
+    parasite: { answer: "Hymenolepis lanceolata", wrong: ["Hymenolepis carioca", "Davainea proglottina", "Cotugnia digonopora"] },
+    treatment: { answer: "Praziquantel", wrong: ["Niclosamide", "Triclabendazole", "Piperazine"] },
+    why: "Ducks and geese + freshwater crustacea (Cyclops). Praziquantel is the avian cestocide. Warning from the lecture: niclosamide is toxic for geese.",
+    source: "Lec 5-8 Hymenolepis lanceolata; Davainea warning" },
+  { id: 22, animal: "horse", farmer: 10, level: 2,
+    say: "حصاني بيجيله مغص كل شوية يا دكتور. بيرعى في أرض فيها عَتّ في التراب.",
+    history: "Horse with recurrent colic on pasture with oribatid mites. Necropsy: small white worms 8-20 cm long at the ileocaecal junction with mucosal ulceration at the attachment site; rounded scolex.",
+    parasite: { answer: "Anoplocephala perfoliata", wrong: ["Parascaris equorum", "Moniezia benedeni", "Gastrodiscus aegyptiacus"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Surgical removal of the cyst (if on brain surface)"] },
+    why: "Most pathogenic equine tapeworm: ileocaecal ulceration, obstruction, perforation and peritonitis.",
+    flag: "No drug is named specifically for Anoplocephala in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 5-8 Anoplocephala; Lec 1-4 cestode treatment" },
+
+  // ---------- صعب ----------
+  { id: 23, animal: "dog", farmer: 5, level: 3,
+    say: "الكلاب عندنا بتاكل أحشاء الخرفان اللي بتتدبح في المجزر يا دكتور. والخرفان ماشية سليمة بس بنلاقي أكياس في الكبد.",
+    history: "Slaughterhouse: large spherical opaque white cysts (up to tennis-ball size) in liver and lungs of sheep, filled with pale yellow fluid with brood capsules. Stray dogs have access to discarded offal.",
+    parasite: { answer: "Echinococcus granulosus", wrong: ["Taenia hydatigena", "Taenia multiceps (Coenurus cerebralis)", "Taenia pisiformis"] },
+    treatment: { answer: "Periodic treatment of dogs and keeping them out of slaughterhouses", wrong: ["Treat the sheep with Triclabendazole", "Leave the infected organs for dogs", "Oxyclozanide + Levamisole"] },
+    why: "Dog = final host (adult 3-6 mm in the small intestine, 40-50 days after eating cysts); ruminant = intermediate host; man = dead end host. Control breaks the dog-offal link.",
+    flag: "The lectures give control measures for animals (drug treatment is described for human hydatid disease: surgery, albendazole or mebendazole).",
+    source: "Lec 5-8 Echinococcus granulosus; Clinical Case 1" },
+  { id: 24, animal: "cow", farmer: 0, level: 3,
+    say: "عجولي الصغيرة في المزرعة بيجيلها إسهال في الصيف وبتتأخر في النمو يا دكتور. بنربيهم على مراعي قديمة.",
+    history: "Young cattle in warm months on old pasture: digestive disturbance and poor growth. Heavy burden. Worm is up to 2.6 cm wide; interproglottidal glands form a short continuous linear row in the median field of the posterior margin; squarish eggs.",
+    parasite: { answer: "Moniezia benedeni", wrong: ["Moniezia expansa", "Avitellina centripunctata", "Stilesia hepatica"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Cattle + wider worm + continuous gland band + squarish eggs = M. benedeni (M. expansa has triangular eggs and discrete glands). Intermediate host: oribatid mites.",
+    flag: "No drug is named specifically for Moniezia in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 5-8 Moniezia" },
+  { id: 25, animal: "hen", farmer: 2, level: 3,
+    say: "عندي فراخ وبط بيلقطوا ذباب وخنافس من الزريبة يا دكتور. فيه التهاب مصارين بس الفراخ الكبيرة ماشية عادي.",
+    history: "Mixed flock of fowls, ducks and pigeons. Light infections are symptomless but heavy ones show catarrhal enteritis. Worm about 11 cm long, 6 mm wide, two sets of genitalia per mature segment, unarmed suckers.",
+    parasite: { answer: "Cotugnia digonopora", wrong: ["Raillietina echinobothrida", "Davainea proglottina", "Hymenolepis carioca"] },
+    treatment: { answer: "Fenbendazole (benzimidazole)", wrong: ["Praziquantel + Pyrantel tartrate", "Triclabendazole", "Oxyclozanide + Levamisole"] },
+    why: "Two sets of genitalia and unarmed suckers; fowls, ducks and pigeons; its life cycle is unknown. Same treatment as Raillietina: albendazole, fenbendazole, praziquantel, oxfendazole, niclosamide.",
+    flag: "Treatment for Cotugnia comes from the shared table row with Raillietina in the lecture.",
+    source: "Lec 5-8 Davainiidae table and Cotugnia" },
+  { id: 26, animal: "hen", farmer: 5, level: 3,
+    say: "الفراخ بتاكل من الأرض جنب الزريبة يا دكتور، وفيه خنافس روث وذباب كتير. عندها تعب بسيط وإسهال.",
+    history: "Chickens and turkeys, mild pathogenicity: slender thread-like worm about 8 cm long. Intermediate hosts are dung and ground beetles, termites and house flies. Reported mainly from the USA.",
+    parasite: { answer: "Hymenolepis carioca", wrong: ["Hymenolepis lanceolata", "Davainea proglottina", "Raillietina tetragona"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Resorantel"] },
+    why: "Hymenolepis in chickens/turkeys (H. lanceolata is in ducks and geese). Praziquantel is preferred for Hymenolepis species.",
+    source: "Lec 5-8 Hymenolepis carioca" },
+  { id: 27, animal: "dog", farmer: 3, level: 3,
+    say: "الأرانب عندنا فيها عناقيد زي العنب في بطنها يا دكتور. والكلب بياكل منها لما بندبح.",
+    history: "Farm rabbits with grape-like bunches of pea-sized cysts, each with an inverted scolex. The farm dog is fed the viscera. Adult in the dog is about 200 cm long.",
+    parasite: { answer: "Taenia pisiformis", wrong: ["Taenia taeniaeformis", "Taenia serialis", "Dipylidium caninum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Rabbit = intermediate host carrying Cysticercus pisiformis in a grape-bunch pattern; dog = final host.",
+    flag: "No drug is named specifically for T. pisiformis in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 1-4 Taenia pisiformis; cestode treatment" },
+  { id: 28, animal: "cat", farmer: 9, level: 3,
+    say: "قطتي بتصطاد فيران كتير من المخزن يا دكتور. بقت نحيفة وبلاقي في روثها حلقات بيضا.",
+    history: "Cat that hunts rats and mice. Final host of a tapeworm about 60 cm long whose larva is Cysticercus fasciolaris (strobilocercus).",
+    parasite: { answer: "Taenia taeniaeformis", wrong: ["Taenia pisiformis", "Taenia multiceps (Coenurus cerebralis)", "Dipylidium caninum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Cat + rodent intermediate host + Cysticercus fasciolaris = Taenia taeniaeformis.",
+    flag: "No drug is named specifically for T. taeniaeformis in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 1-4 Taenia taeniaeformis; cestode treatment" },
+  { id: 29, animal: "dog", farmer: 14, level: 3,
+    say: "الكلب بياكل سمك نيّ من الصيادين على النيل يا دكتور. عنده ترجيع وإسهال ووزنه نازل.",
+    history: "Dog fed raw freshwater fish: vomiting, diarrhea, weight loss. Fecal exam: operculated oval eggs. The larval stage develops in fish muscle (plerocercoid). First intermediate host is a copepod.",
+    parasite: { answer: "Diphyllobothrium latum", wrong: ["Dipylidium caninum", "Taenia pisiformis", "Echinococcus granulosus"] },
+    treatment: { answer: "Praziquantel (25 mg/kg single dose)", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Cyclops then freshwater fish (plerocercoid). Order Pseudophyllidea: scolex with bothria and operculated eggs. Alternatives: niclosamide, quinacrine; vitamin B12 for anemia.",
+    source: "Lec 1-4 Diphyllobothrium latum; Clinical Case 5" },
+  { id: 30, animal: "horse", farmer: 6, level: 3,
+    say: "الخيل عندنا ضعيفة وعندها أنيميا يا دكتور. واحد منهم مات ولقوا فيه التهاب مصارين ونزيف.",
+    history: "Horses with weakness and anemia. Necropsy of one: catarrhal and hemorrhagic enteritis in the jejunum with intestinal perforation. Large tapeworms 30-80 cm long by 2-5 cm, eggs 50-60 micrometers. Oribatid mites on pasture.",
+    parasite: { answer: "Anoplocephala magna", wrong: ["Anoplocephala perfoliata", "Parascaris equorum", "Moniezia pallida"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Resorantel"] },
+    why: "In the jejunum (not at the ileocaecal junction like A. perfoliata) and much larger (30-80 cm).",
+    flag: "No drug is named specifically for A. magna in the lectures; praziquantel/niclosamide is the general cestode treatment.",
+    source: "Lec 5-8 Anoplocephala magna" },
+  { id: 31, animal: "kitten", farmer: 12, level: 3,
+    say: "أنا بربّي قطط وكلاب ضالة في مكان واحد يا دكتور، وكلهم عندهم ديدان خفيفة. شكل الدودة راسها زي الرمح.",
+    history: "Cats and dogs: mild infection. Anterior end lancet-like (alae terminate gradually). Eggs subglobular with smooth shell, 75-85 x 60-75 micrometers. No transplacental or transmammary infection. Mice are paratenic hosts.",
+    parasite: { answer: "Toxascaris leonina", wrong: ["Toxocara canis", "Toxocara cati", "Dipylidium caninum"] },
+    treatment: { answer: "Albendazole or Mebendazole", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Lancet-like anterior end, smooth egg, no somatic migration so no prenatal or milk transmission. Mild; no major zoonotic concern.",
+    flag: "The lecture comparison table's treatment cell for T. leonina is cut off after 'Anthelmintics (e.g.'; albendazole/mebendazole are taken from the Toxocara row.",
+    source: "Lec 5-8 Toxascaris leonina and comparison table" },
+  { id: 32, animal: "cow", farmer: 10, level: 3,
+    say: "البقر بيرعى جنب الترعة وبيشرب منها يا دكتور. وأتشخّص عندنا ديدان زي الورق في الكبد، طويلة ونحيفة.",
+    history: "Buffalo grazing along canal (tir'a) and drain (masraf) banks, fed on aquatic plants. Chronic anemia, weight loss, bottle jaw. Intermediate host snail is Lymnaea cailliaudi. Adult flukes long and narrow with parallel sides, no prominent shoulders, ventral sucker bigger than oral sucker.",
+    parasite: { answer: "Fasciola gigantica", wrong: ["Fasciola hepatica", "Dicrocoelium dendriticum", "Paramphistomum cervi"] },
+    treatment: { answer: "Triclabendazole", wrong: ["Praziquantel", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Lymnaea cailliaudi is the snail of F. gigantica (L. truncatula for F. hepatica). Long narrow body, no shoulders, T/Y-shaped caeca. Clinical signs are indistinguishable between species.",
+    source: "Lec 1-4 Fasciola; Trematode practical review slides" },
+  { id: 33, animal: "hen", farmer: 0, level: 3,
+    say: "الكتاكيت من شهر لتلات شهور ريشها منفوش وجناحها واقع ومبتكبرش وعندها إسهال يا دكتور. بنربيها على نفس الأرض.",
+    history: "Chicks aged 1-3 months: loss of appetite, ruffled feathers, dropping wings, diarrhea, retarded growth. Same yards are reused. Fecal egg is oval, 75-80 x 45-50 micrometers, thick smooth shell; egg in stool is not diagnostic (similar to Heterakis). Eggs need 2 weeks to become infective and stay viable 1-2 years.",
+    parasite: { answer: "Ascaridia galli", wrong: ["Heterakis gallinae", "Davainea proglottina", "Raillietina tetragona"] },
+    treatment: { answer: "Clean poultry houses, rotate yards and dispose of droppings hygienically", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Surgical removal of the cyst (if on brain surface)"] },
+    why: "Direct cycle by ingesting embryonated eggs; heavy infection is a major cause of weight depression and reduced egg production; death from intestinal blockage.",
+    flag: "The lectures list only control measures (cleaning, yard rotation, hygienic disposal) for Ascaridia galli, no drug.",
+    source: "Lec 5-8 Ascaris of poultry: Ascaridia galli" },
+
+  // ---------- حالات جديدة: حيوانات برية + ناس من المدينة ----------
+  { id: 34, animal: "wolf", farmer: null, speaker: "الديب 🐺 (بنفسه!)", level: 3,
+    say: "أنا الديب يا دكتور 😅 نزلت من الجبل لقيت خروف ميت، أكلت من كبده ورئته... ودلوقتي في حاجة صغيرة بتتحرك في بطني. بس بالله ما تنده على الفلاحين!",
+    history: "Wild wolf from the desert hills that fed on a dead sheep: the liver and lungs held large fluid-filled cysts with brood capsules. Tiny tapeworm (3-6 mm) found in its small intestine.",
+    parasite: { answer: "Echinococcus granulosus", wrong: ["Taenia hydatigena", "Taenia multiceps (Coenurus cerebralis)", "Dipylidium caninum"] },
+    treatment: { answer: "Control: stop wild canids and dogs from eating infected offal and carcasses (bury or dispose of them)", wrong: ["Treat the wolf with Triclabendazole", "Leave the infected organs for the wolf", "Oxyclozanide + Levamisole"] },
+    why: "Definitive hosts of E. granulosus are dogs, foxes and wolves; sheep are the intermediate host (hydatid cyst in liver and lungs). The wolf is infected by eating cysts, so control cuts that link.",
+    flag: "The lectures give control measures for animals (drug treatment is described for human hydatid disease only). The wild-animal wording of the answer is mine.",
+    source: "Lec 5-8 Echinococcus granulosus" },
+  { id: 35, animal: "fox", farmer: null, speaker: "الثعلب 🦊 (بنفسه!)", level: 3,
+    say: "أنا الثعلب يا دكتور 🦊 باجي بالليل أصطاد فيران من الغيطان، وبطني تعبانة شوية. بس سر بينا، متقولش للفلاحين!",
+    history: "Wild fox that hunts mice and other rodents in the fields: mild enteric signs only. Worm with a lancet-like anterior end; eggs subglobular with a smooth shell. No prenatal or milk transmission. Rodents act as paratenic hosts.",
+    parasite: { answer: "Toxascaris leonina", wrong: ["Toxocara canis", "Toxocara cati", "Dipylidium caninum"] },
+    treatment: { answer: "Albendazole or Mebendazole", wrong: ["Triclabendazole", "Praziquantel", "Resorantel"] },
+    why: "Dogs, cats and foxes are hosts of T. leonina; rodents are paratenic hosts. Lancet-like head and smooth egg, mild disease.",
+    flag: "The lecture comparison table's treatment cell for T. leonina is cut off; albendazole/mebendazole are taken from the Toxocara row.",
+    source: "Lec 5-8 Toxascaris leonina and comparison table" },
+  { id: 36, animal: "rat", farmer: null, speaker: "الفار 🐀 (بنفسه!)", level: 2,
+    say: "والله أنا بريء يا دكتور 😂 أنا ساكن في مخزن الغلة وكل حاجة، والقطة بتاعت الحاجة بتجري ورايا طول اليوم. وطلعلي كيس غريب جوه بطني!",
+    history: "Wild rat living in a grain store with a farm cat that hunts it. Necropsy: a larval stage, Cysticercus fasciolaris (strobilocercus), in the rat. The adult in the final host is about 60 cm long.",
+    parasite: { answer: "Taenia taeniaeformis", wrong: ["Taenia pisiformis", "Taenia hydatigena", "Taenia serialis"] },
+    treatment: { answer: "Control: deworm cats and control rodents so cats cannot eat infected rats", wrong: ["Treat the rat with Praziquantel", "Triclabendazole for the rat", "Piperazine for the rat"] },
+    why: "Rat and mouse = intermediate hosts (Cysticercus fasciolaris); cat = final host. The cycle is broken by deworming the cat and controlling rodents.",
+    flag: "The lectures give no treatment for the larval stage in rodents. The control measure is my wording from the life cycle.",
+    source: "Lec 1-4 Taenia taeniaeformis" },
+  { id: 37, animal: "rabbit", farmer: 13, level: 2,
+    say: "ده أرنبي يا دكتور، بحبه أوي! بيلعب في الجنينة اللي فيها كلب جارنا، وبياكل الخس اللي بيقع على الأرض. وطلعله كام حبة زي العنب في بطنه.",
+    history: "Pet rabbit in a garden where a dog defecates, fed greens that fell on the ground. Bunches of pea-sized cysts, each with an inverted scolex, grape-like in the abdomen. The adult in the dog is about 200 cm long.",
+    parasite: { answer: "Taenia pisiformis", wrong: ["Taenia taeniaeformis", "Taenia serialis", "Taenia hydatigena"] },
+    treatment: { answer: "Control: deworm the dog and stop dog feces reaching the rabbit's food", wrong: ["Treat the rabbit with Triclabendazole", "Feed the dog the rabbit's viscera", "Oxyclozanide + Levamisole"] },
+    why: "Rabbit = intermediate host carrying Cysticercus pisiformis in a grape-bunch pattern (T. serialis is subcutaneous with scolices in lines); dog = final host.",
+    flag: "No drug is named specifically for T. pisiformis in the lectures, and none for the larval stage in the rabbit. The control measure is my wording from the life cycle.",
+    source: "Lec 1-4 Taenia pisiformis" },
+  { id: 38, animal: "pigeon", farmer: 8, level: 3,
+    say: "عندي حمام على سطح البيت يا دكتور، وجنبنا زريبة فيها ذباب وخنافس. فيه حمامة هزيلة شوية وعندها إسهال خفيف.",
+    history: "Pigeons in a rooftop loft near a stable with flies and beetles: usually symptomless, heavy burden gives catarrhal enteritis. Tapeworm with two sets of genital organs in each segment and unarmed suckers.",
+    parasite: { answer: "Cotugnia digonopora", wrong: ["Raillietina echinobothrida", "Davainea proglottina", "Hymenolepis carioca"] },
+    treatment: { answer: "Fenbendazole (benzimidazole)", wrong: ["Praziquantel + Pyrantel tartrate", "Triclabendazole", "Oxyclozanide + Levamisole"] },
+    why: "Two sets of genitalia and unarmed suckers; fowls, ducks and pigeons; its life cycle is unknown. Same treatment as Raillietina: albendazole, fenbendazole, praziquantel, oxfendazole, niclosamide.",
+    flag: "Treatment for Cotugnia comes from the shared table row with Raillietina in the lecture.",
+    source: "Lec 5-8 Davainiidae table and Cotugnia" },
+  { id: 39, animal: "cat", farmer: 9, level: 1,
+    say: "قطتي الشيرازي عايشة جوه الشقة يا دكتور، بس عليها براغيت. ولقيت على السرير حاجات صغيرة زي حبوب الرز بتتحرك.",
+    history: "Indoor cat with a heavy flea infestation. Motile rice-grain-like gravid segments around the anus and on bedding. Chronic mild enteritis.",
+    parasite: { answer: "Dipylidium caninum", wrong: ["Taenia taeniaeformis", "Toxocara cati", "Toxascaris leonina"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Fleas and the dog louse are the intermediate host; cats and dogs are final hosts. Gravid segments creep out of the anus. Praziquantel plus flea control.",
+    source: "Lec 5-8 Dipylidium caninum" },
+  { id: 40, animal: "dog", farmer: 12, level: 2,
+    say: "كلبي بياكل سمك بوري ني من الصيادين على بحيرة المنزلة يا دكتور. عنده إسهال مزمن ومغص ووزنه نازل.",
+    history: "Pet dog fed raw mullet (Mugil) from the brackish Delta lakes: chronic diarrhea, colic, weight loss. Small intestine: minute pear-shaped flukes between the villi. First intermediate host is the snail Pirenella conica.",
+    parasite: { answer: "Heterophyes heterophyes", wrong: ["Echinostoma revolutum", "Dicrocoelium dendriticum", "Diphyllobothrium latum"] },
+    treatment: { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] },
+    why: "Raw brackish-water fish (second intermediate host) + minute pear-shaped fluke = Heterophyes; dogs and cats are final hosts. Praziquantel is the drug of choice.",
+    source: "Lec 1-4 Heterophyes; Case Study 3" }
+];
+
+// ملحوظة: PROFILES فيها بروفايل لكل طفيل بيظهر في بطاقة المراجعة. لو أضفت طفيل جديد ضيفه هناك.
+
+// مولّد حالات لا نهائي: بيجمع حقائق من المحاضرات (PROFILES + حالات الأسئلة المكتوبة) في حالات جديدة.
+// ما بيخترعش معلومة: كل جملة إنجليزي جاية من بروفايل الطفيل أو من حالة مكتوبة من الملفات.
+// لإضافة محاضرة جديدة: ضيف الطفيل في PROFILES (cases.js) وضيف له سطر في KB تحت.
+
+// الحيوانات (sprite + اسم عربي + ضمير + نوع المالك)
+const AN = {
+  sheep: { k: "sheep", ar: "الغنم", en: "A flock of sheep", pn: "ها", w: "farm" },
+  lamb: { k: "sheep", ar: "الحملان الصغيرة", en: "Young lambs", pn: "ها", w: "farm" },
+  cow: { k: "cow", ar: "البقرة", en: "A cow", pn: "ها", w: "farm" },
+  buf: { k: "cow", ar: "الجاموسة", en: "A water buffalo", pn: "ها", w: "farm" },
+  calf: { k: "calf", ar: "العجل الصغير", en: "A calf under 4 months old", pn: "ه", w: "farm" },
+  ycattle: { k: "calf", ar: "العجول الصغيرة", en: "Young cattle", pn: "ها", w: "farm" },
+  horse: { k: "horse", ar: "الحصان", en: "A horse", pn: "ه", w: "farm" },
+  foal: { k: "foal", ar: "المُهر", en: "A foal about 4 months old", pn: "ه", w: "farm" },
+  pig: { k: "pig", ar: "الخنازير", en: "Pigs", pn: "ها", w: "farm" },
+  piglet: { k: "pig", ar: "الخنازير الصغيرة", en: "Young pigs", pn: "ها", w: "farm" },
+  hen: { k: "hen", ar: "الفراخ", en: "Chickens", pn: "ها", w: "farm" },
+  chick: { k: "hen", ar: "الكتاكيت", en: "Chicks 1 to 3 months old", pn: "ها", w: "farm" },
+  duck: { k: "goose", ar: "البط", en: "Ducks", pn: "ها", w: "farm" },
+  goose: { k: "goose", ar: "الإوز", en: "Geese", pn: "ها", w: "farm" },
+  pigeon: { k: "pigeon", ar: "الحمام", en: "Pigeons in a rooftop loft", pn: "ها", w: "city" },
+  dog: { k: "dog", ar: "الكلب", en: "A dog", pn: "ه", w: "pet" },
+  hdog: { k: "dog", ar: "كلب الصيد", en: "A hunting dog", pn: "ه", w: "hunt" },
+  puppy: { k: "puppy", ar: "الجرو", en: "A puppy 2 months old", pn: "ه", w: "pet" },
+  cat: { k: "cat", ar: "القطة", en: "A cat", pn: "ها", w: "pet" },
+  kitten: { k: "kitten", ar: "القطط الصغيرة", en: "Kittens", pn: "ها", w: "pet" }
+};
+const WHO = { farm: [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12], city: [8, 9, 12, 13], pet: [8, 9, 12, 13], hunt: [14, 6, 1] };
+const FEMALE = new Set([2, 3, 5, 7, 9, 11, 13]);
+
+// بيئة / تغذية / مكان (en جملة كاملة، ar بيتحط بعد اسم الحيوان، tag للتعارض)
+const ENV = {
+  canal: ["Pastured on the banks of an irrigation canal (tir'a) where freshwater snails live.", "بنرعّي{pn} على شط الترعة", "snail"],
+  drain: ["Drinks from a village drain (masraf) that holds snails.", "بنسقّي{pn} من المصرف اللي جنب الأرض", "snail"],
+  aqpl: ["Fed aquatic plants cut from the canal.", "بنأكّل{pn} حشيش مية من الترعة", "snail"],
+  pond: ["Kept on a village pond (birka) with snails, mussels and frogs.", "بنسيّب{pn} على البِركة اللي جنب الترعة", "pond"],
+  copep: ["Drinks from a pond containing small crustaceans (copepods).", "بنسقّي{pn} من بِركة فيها قشريات صغيرة", "copepod"],
+  dryant: ["Grazes dry pasture with many ants and land snails.", "بنرعّي{pn} في أرض ناشفة مليانة نمل وقواقع", "ant"],
+  mites: ["Grazes old pasture rich in oribatid (soil) mites.", "بنرعّي{pn} على مرعى قديم فيه عَتّ صغير في التراب", "mite"],
+  summer: ["The problem appears in the warm months.", "وده بيحصل في الصيف", "season"],
+  fishbr: ["Fed raw mullet and tilapia from the brackish Delta lakes.", "بنأكّل{pn} بوري وبلطي نيّ من بحيرات الدلتا", "fish"],
+  fishfw: ["Fed raw freshwater fish from fishermen on the Nile.", "بنأكّل{pn} سمك نيّ من الصيادين على النيل", "fish"],
+  heads: ["Fed raw sheep heads after slaughter.", "بنأكّل{pn} روس الخرفان نيّة بعد الدبح", "raw"],
+  offal: ["Has access to raw offal of slaughtered sheep at the slaughter place.", "بنرمي ل{pn} أحشاء الخرفان من المجزر", "raw"],
+  offal2: ["Fed raw viscera of slaughtered livestock.", "بنرمي ل{pn} أحشاء الدبيحة نيّة", "raw"],
+  rabv: ["Fed the raw viscera of slaughtered rabbits.", "بنرمي ل{pn} أحشاء الأرانب لما بنندبح", "raw"],
+  fleas: ["Heavy flea infestation.", "علي{pn} براغيت كتير", "flea"],
+  huntc: ["Hunts rats and mice around the grain store.", "بتصطاد فيران من مخزن الغلة", "rodent"],
+  huntd: ["Hunts mice and rodents in the fields.", "بيصطاد فيران من الغيط", "rodent"],
+  slug: ["Damp ground with many slugs and land snails.", "الأرض عندنا ندية والبزاق والحلزون مالي المكان", "slug"],
+  ants: ["Scavenges ants and beetles from the yard.", "بتلقط نمل وخنافس من الحوش", "insect"],
+  flies: ["Scavenges flies and beetles around the stable.", "بتلقط ذباب وخنافس من الزريبة", "insect"],
+  dungb: ["Scavenges dung beetles, termites and flies near the pen.", "بتلقط خنافس روث وذباب جنب الزريبة", "insect"],
+  hfec: ["Workers defecate in the pig pen.", "العمال بيقضوا حاجتهم في الزريبة", "feces"],
+  dirty: ["Reared on old contaminated floors and pens.", "بنربّي{pn} على أرضية قديمة", "floor"],
+  colost: ["The calf suckles its dam, which carries the worm.", "بيرضع من أمه", "milk"],
+  mdog: ["The puppy suckles a dam known to have worms.", "والكلبة أمه كان عندها ديدان", "milk"],
+  mcat: ["The kittens suckle a queen that hunts mice.", "وأمهم بتصطاد فيران وبترضّعهم", "milk"],
+  oldg: ["Reared on the same old ground.", "بنربّيها على نفس الأرض القديمة", "floor"],
+  stab: ["Raised with other horses on the same dung-contaminated yard.", "بيتربّى مع الخيل في نفس الحوش", "floor"]
+};
+const SG = {
+  wl: ["Weight loss and poor condition.", "فيه هزال والوزن بينزل"],
+  anemia: ["Pale mucous membranes and anemia.", "فيه شحوب وأنيميا"],
+  bottle: ["Bottle jaw (submandibular edema).", "تحت الفك منتفخ زي القربة"],
+  dwater: ["Sudden watery, fetid diarrhea with lethargy.", "فيه إسهال زي المية وريحته وحشة وخمول"],
+  dchron: ["Chronic diarrhea.", "فيه إسهال بقاله فترة"],
+  dmild: ["Mild diarrhea only.", "فيه إسهال خفيف وخلاص"],
+  dblood: ["Severe bloody diarrhea.", "فيه إسهال فيه دم"],
+  colic: ["Recurrent colic.", "فيه مغص كل شوية"],
+  cough: ["Cough and labored breathing.", "عند{pn} كحة ونفس تقيل"],
+  pot: ["Pot belly.", "البطن منفوخة"],
+  milk: ["Reduced milk yield and poor digestion.", "اللبن قِلّ والهضم تعبان"],
+  egg: ["Drop in egg production.", "البيض قِلّ"],
+  paral: ["Slow movement, paralysis and deaths.", "فيه اللي بتشِلّ وبتموت والباقي بطيء"],
+  circ: ["Circling and staggering.", "فيه اللي بيلف في دايرة ويتكعبل"],
+  scoot: ["Scooting with anal pruritus.", "بيجرّ ورَاه على الأرض"],
+  none: ["No clinical signs.", "شكل{pn} زي الفل ومفيش أعراض"],
+  grow: ["Poor growth and digestive upset.", "النمو واقف والهضم تعبان"],
+  vomit: ["Vomiting and diarrhea.", "فيه ترجيع وإسهال"]
+};
+
+// KB: لكل طفيل: an=الحيوانات، env=بيئات، sg=أعراض (only للحيوان المحدد)
+const KB = {
+  "Fasciola hepatica": { an: ["sheep", "cow"], env: ["canal", "drain", "aqpl"], sg: ["wl", "anemia", "bottle"] },
+  "Fasciola gigantica": { an: ["buf", "cow"], env: ["drain", "canal", "aqpl"], sg: ["wl", "anemia", "bottle"] },
+  "Dicrocoelium dendriticum": { an: ["sheep", "cow"], env: ["dryant"], sg: ["wl", "anemia"] },
+  "Heterophyes heterophyes": { an: ["cat", "dog"], env: ["fishbr"], sg: ["dchron", "colic", "wl"] },
+  "Echinocasmus perfoliatus": { an: ["hdog", "dog"], env: ["fishfw"], sg: ["dchron", "wl"] },
+  "Echinostoma revolutum": { an: ["duck", "goose"], env: ["pond"], sg: ["dblood", "wl"] },
+  "Gastrodiscus aegyptiacus": { an: ["horse"], env: ["canal", "drain"], sg: ["colic", "dwater", "wl"] },
+  "Paramphistomum spp. (immature)": { an: ["calf"], env: ["canal", "drain"], sg: ["dwater", "anemia"] },
+  "Paramphistomum cervi": { an: ["buf", "cow"], env: ["drain", "canal"], sg: ["milk", "wl"] },
+  "Schistosoma bovis": { an: ["cow", "buf", "ycattle"], env: ["canal", "drain"], sg: ["anemia", "dchron", "wl"] },
+  "Taenia multiceps (Coenurus cerebralis)": { an: ["sheep"], env: ["heads"], sg: ["circ"] },
+  "Taenia solium": { an: ["pig", "piglet"], env: ["hfec"], sg: ["none"] },
+  "Dipylidium caninum": { an: ["dog", "cat"], env: ["fleas"], sg: ["wl"], sgDog: ["scoot"] },
+  "Echinococcus granulosus": { an: ["dog", "hdog"], env: ["offal", "heads"], sg: ["none"] },
+  "Anoplocephala perfoliata": { an: ["horse"], env: ["mites"], sg: ["colic"] },
+  "Anoplocephala magna": { an: ["horse"], env: ["mites"], sg: ["anemia", "wl"] },
+  "Moniezia expansa": { an: ["lamb"], env: ["mites", "summer"], sg: ["grow"] },
+  "Moniezia benedeni": { an: ["ycattle"], env: ["mites", "summer"], sg: ["grow"] },
+  "Davainea proglottina": { an: ["hen"], env: ["slug"], sg: ["paral", "wl"] },
+  "Raillietina echinobothrida": { an: ["hen"], env: ["ants"], sg: ["egg", "wl", "anemia"] },
+  "Raillietina tetragona": { an: ["hen"], env: ["ants"], sg: ["egg", "wl", "anemia"] },
+  "Cotugnia digonopora": { an: ["pigeon", "hen", "duck"], env: ["flies"], sg: ["dmild", "none"] },
+  "Hymenolepis lanceolata": { an: ["duck", "goose"], env: ["copep"], sg: ["dmild", "none"] },
+  "Hymenolepis carioca": { an: ["hen"], env: ["dungb"], sg: ["dmild", "wl"] },
+  "Taenia pisiformis": { an: ["dog"], env: ["rabv"], sg: ["wl"] },
+  "Taenia taeniaeformis": { an: ["cat"], env: ["huntc"], sg: ["wl"] },
+  "Taenia hydatigena": { an: ["dog", "hdog"], env: ["offal2"], sg: ["wl"] },
+  "Taenia serialis": { an: ["dog"], env: ["rabv"], sg: ["wl"] },
+  "Ascaris suum": { an: ["piglet"], env: ["dirty"], sg: ["cough", "grow"] },
+  "Parascaris equorum": { an: ["foal"], env: ["stab"], sg: ["cough", "colic", "wl"] },
+  "Neoascaris vitulorum": { an: ["calf"], env: ["colost"], sg: ["dchron", "colic", "wl"] },
+  "Toxocara canis": { an: ["puppy"], env: ["mdog"], sg: ["pot", "cough", "dchron"] },
+  "Toxocara cati": { an: ["kitten"], env: ["mcat"], sg: ["pot", "wl"] },
+  "Toxascaris leonina": { an: ["dog", "cat"], env: ["huntd"], sg: ["dmild"], envCat: ["huntc"] },
+  "Diphyllobothrium latum": { an: ["dog"], env: ["fishfw"], sg: ["vomit", "wl"] },
+  "Ascaridia galli": { an: ["chick"], env: ["oldg"], sg: ["grow", "dchron"] }
+};
+// طفيليات ما ينفعش تظهر مع بعض كاختيارات (شبه بعض أو نفس العائل والبيئة)
+const EXCL = [
+  ["Fasciola hepatica", "Fasciola gigantica"], ["Paramphistomum spp. (immature)", "Paramphistomum cervi"],
+  ["Moniezia expansa", "Moniezia benedeni"], ["Anoplocephala perfoliata", "Anoplocephala magna"],
+  ["Raillietina echinobothrida", "Raillietina tetragona"], ["Toxocara canis", "Toxocara cati"],
+  ["Toxocara canis", "Toxascaris leonina"], ["Toxocara cati", "Toxascaris leonina"],
+  ["Taenia pisiformis", "Taenia serialis"], ["Taenia hydatigena", "Echinococcus granulosus"],
+  ["Taenia hydatigena", "Taenia pisiformis"], ["Taenia hydatigena", "Taenia serialis"],
+  ["Cotugnia digonopora", "Hymenolepis carioca"], ["Hymenolepis lanceolata", "Echinostoma revolutum"],
+  ["Cotugnia digonopora", "Raillietina echinobothrida"], ["Cotugnia digonopora", "Raillietina tetragona"],
+  ["Heterophyes heterophyes", "Echinocasmus perfoliatus"], ["Diphyllobothrium latum", "Heterophyes heterophyes"],
+  ["Diphyllobothrium latum", "Echinocasmus perfoliatus"], ["Echinococcus granulosus", "Taenia pisiformis"],
+  ["Echinococcus granulosus", "Taenia serialis"], ["Fasciola hepatica", "Dicrocoelium dendriticum"],
+  ["Fasciola gigantica", "Dicrocoelium dendriticum"], ["Schistosoma bovis", "Paramphistomum cervi"],
+  ["Schistosoma bovis", "Paramphistomum spp. (immature)"], ["Schistosoma bovis", "Fasciola gigantica"],
+  ["Schistosoma bovis", "Fasciola hepatica"], ["Dipylidium caninum", "Taenia pisiformis"],
+  ["Dipylidium caninum", "Taenia taeniaeformis"], ["Dipylidium caninum", "Taenia hydatigena"],
+  ["Dipylidium caninum", "Taenia serialis"]
+];
+const GROUPS = {
+  liver: ["Fasciola hepatica", "Fasciola gigantica", "Dicrocoelium dendriticum", "Paramphistomum cervi", "Paramphistomum spp. (immature)", "Schistosoma bovis", "Gastrodiscus aegyptiacus"],
+  gut: ["Heterophyes heterophyes", "Echinocasmus perfoliatus", "Echinostoma revolutum"],
+  carn: ["Dipylidium caninum", "Taenia pisiformis", "Taenia taeniaeformis", "Taenia hydatigena", "Taenia serialis", "Taenia multiceps (Coenurus cerebralis)", "Echinococcus granulosus", "Diphyllobothrium latum", "Taenia solium"],
+  rum: ["Moniezia expansa", "Moniezia benedeni", "Anoplocephala perfoliata", "Anoplocephala magna"],
+  poul: ["Davainea proglottina", "Raillietina echinobothrida", "Raillietina tetragona", "Cotugnia digonopora", "Hymenolepis lanceolata", "Hymenolepis carioca"],
+  asc: ["Ascaris suum", "Parascaris equorum", "Neoascaris vitulorum", "Toxocara canis", "Toxocara cati", "Toxascaris leonina", "Ascaridia galli"]
+};
+
+const OPEN_V = ["يا دكتور", "السلام عليكم يا دكتور، الحقني", "صباح الخير يا دكتور", "يا دكتور ربنا يخليك", "يا دكتور بالله عليك شوف"];
+const OPEN_C = ["لو سمحت يا دكتور", "مساء الخير يا دكتور", "معلش يا دكتور، ممكن تكشف", "يا دكتور آسف على الإزعاج"];
+const CLOSE = ["قولّي ده إيه وأعمل إيه؟", "ربنا يخليك شوف لي حل.", "عايز أعرف الطفيل إيه والعلاج إيه.", "اعمل معروف طمّني."];
+const CLOSE_F = ["قولّي دي إيه وأعمل إيه؟", "ربنا يخليك شوفلي حل.", "عايزة أعرف الطفيل إيه والعلاج إيه.", "اعمل معروف طمّني."];
+const WILD = {
+  "wolf|Echinococcus granulosus": { sp: "الديب 🐺 (بنفسه!)", say: ["أنا الديب يا دكتور 😅 نزلت من الجبل ولقيت خروف ميت وأكلت من كبده. دلوقتي حاسس بحاجة بتتحرك في بطني. بس بالله ما تنده الفلاحين!", "يا دكتور أنا الديب، جيت بنفسي بالليل عشان محدش يشوفني 🐺 كلت أكياس من كبد خروف نافق وبطني مش مظبوطة."] },
+  "fox|Echinococcus granulosus": { sp: "الثعلب 🦊 (بنفسه!)", say: ["أنا الثعلب يا دكتور 🦊 لقيت كبد ورئة خروف مرمية جنب المجزر وأكلتها كلها. فيه حاجة مش مريحاني، بس سر بينا!"] },
+  "fox|Toxascaris leonina": { sp: "الثعلب 🦊 (بنفسه!)", say: ["أنا الثعلب يا دكتور 🦊 باجي بالليل أصطاد فيران من الغيطان وبطني تعبانة شوية. سر بينا، متقولش للفلاحين!", "صباح الخير يا دكتور، أنا الثعلب اللي بيسرق الفراخ... لا لا بصطاد فيران بس 😅 وبطني وجعاني."] },
+  "rat|Taenia taeniaeformis": { sp: "الفار 🐀 (بنفسه!)", say: ["والله أنا بريء يا دكتور 😂 ساكن في مخزن الغلة والقطة بتجري ورايا طول اليوم. وطلع فيّ كيس غريب!", "أنا الفار يا دكتور 🐀 القطة بتطاردني كل يوم والفلاحين عايزين يسمّموني، بس شوف لي الكيس اللي في بطني الأول."] }
+};
+
+function pick(a, r) { return a[Math.floor(r() * a.length)]; }
+function shuf(a, r) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const fill = (s, pn) => s.replace(/\{pn\}/g, pn);
+
+function makeGenerator(CASES, PROFILES) {
+  // أساس لكل طفيل من الحالات المكتوبة: علاج + تحذيرات + مصدر + جمل فحص
+  const base = {};
+  CASES.forEach((c) => {
+    const a = c.parasite.answer;
+    const b = base[a] || (base[a] = { tx: [], find: [], src: new Set() });
+    b.tx.push(c.treatment);
+    if (c.flag) b.flag = c.flag;
+    b.src.add(c.source);
+    const ss = c.history.split(/(?<=[.])\s+/).slice(1);
+    ss.forEach((s) => { if (!/^(Heavy|Necropsy of a dead|Flock)/.test(s) && s.length < 190) b.find.push(s); });
+    if (c.history.split(/(?<=[.])\s+/).length === 1) b.find.push(c.history);
+  });
+  const names = Object.keys(KB).filter((n) => PROFILES[n]);
+  const exclSet = new Set(EXCL.flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
+  const GEN_TX = { answer: "Praziquantel", wrong: ["Triclabendazole", "Oxyclozanide + Levamisole", "Piperazine"] };
+  const FLAG_C = "No drug is named specifically for this species in the lectures; praziquantel/niclosamide is the general cestode treatment.";
+
+  function groupOf(n) { return Object.keys(GROUPS).find((g) => GROUPS[g].includes(n)); }
+  function candidates(ans, aKey, envTags, level, r) {
+    const aniKey = AN[aKey].k;
+    const ok = (n) => n !== ans && !exclSet.has(ans + "|" + n) &&
+      !KB[n].an.some((x) => AN[x].k === aniKey) && !(KB[n].env.some((e) => envTags.has(ENV[e][2])));
+    const g = groupOf(ans);
+    const same = shuf(GROUPS[g].filter((n) => names.includes(n) && ok(n)), r);
+    const other = shuf(names.filter((n) => groupOf(n) !== g && ok(n)), r);
+    const out = [];
+    const nSame = level === 1 ? 1 : level === 2 ? 2 : 3;
+    same.slice(0, nSame).forEach((x) => out.push(x));
+    for (const x of other) { if (out.length >= 3) break; out.push(x); }
+    for (const x of same) { if (out.length >= 3) break; if (!out.includes(x)) out.push(x); }
+    return out.slice(0, 3);
+  }
+
+  function gen(level, r, seen) {
+    for (let tries = 0; tries < 40; tries++) {
+      const ans = pick(names, r);
+      const kb = KB[ans], b = base[ans];
+      const aKey = pick(kb.an, r), A = AN[aKey];
+      let envKeys = kb.env.slice();
+      if (ans === "Toxascaris leonina" && aKey === "cat") envKeys = kb.envCat;
+      const env = ENV[pick(envKeys, r)];
+      const env2 = envKeys.length > 1 && r() < 0.5 ? ENV[pick(envKeys.filter((e) => ENV[e] !== env), r)] : null;
+      let sgKeys = kb.sg.slice();
+      if (A.k === "dog" && kb.sgDog) sgKeys = sgKeys.concat(kb.sgDog);
+      const sg = SG[pick(sgKeys, r)];
+      const P = PROFILES[ans];
+      const facts = [];
+      if (P.inter && !/^None/i.test(P.inter)) facts.push(["inter", `Intermediate host involved: ${P.inter}.`]);
+      facts.push(["def", `Final hosts of this worm: ${P.def}.`]);
+      facts.push(["site", `Worm location in the final host: ${P.site}.`]);
+      facts.push(["stage", `Infective stage: ${P.stage}.`]);
+      const finds = b ? shuf(b.find, r) : [];
+      const nF = level === 1 ? 1 : level === 2 ? 2 : 2;
+      const chosen = [];
+      if (level === 1) { chosen.push(...finds.slice(0, 1)); chosen.push(pick(facts.filter((f) => f[0] !== "site" && f[0] !== "stage"), r)[1]); }
+      else if (level === 2) { chosen.push(...finds.slice(0, 1)); chosen.push(pick(facts, r)[1]); }
+      else { chosen.push(...finds.slice(0, 2)); if (chosen.length < 2) chosen.push(pick(facts.filter((f) => f[0] === "site" || f[0] === "stage"), r)[1]); }
+      const hist = [`${A.en}.`, env[0]];
+      if (env2) hist.push(env2[0]);
+      if (level < 3) hist.push(sg[0]);
+      hist.push(...chosen);
+      const key = ans + "|" + aKey + "|" + env[0] + "|" + sg[0] + "|" + chosen.join("");
+      if (seen && seen.has(key)) continue;
+      const tags = new Set([env[2]]); if (env2) tags.add(env2[2]);
+      const wrongP = candidates(ans, aKey, tags, level, r);
+      if (wrongP.length < 3) continue;
+      // علاج
+      let tx;
+      if (b && b.tx.length) {
+        const t0 = b.tx[0];
+        const wr = shuf([...new Set(b.tx.flatMap((t) => t.wrong))], r).filter((w) => w !== t0.answer).slice(0, 3);
+        tx = { answer: t0.answer, wrong: wr };
+      } else tx = { answer: GEN_TX.answer, wrong: GEN_TX.wrong.slice() };
+      const flag = b && b.flag ? b.flag : (!b ? FLAG_C : undefined);
+      // مين بيتكلم
+      const farmer = pick(WHO[A.w], r);
+      const city = A.w === "pet" || A.w === "city";
+      const op = pick(city ? OPEN_C : OPEN_V, r);
+      const cl = pick(FEMALE.has(farmer) ? CLOSE_F : CLOSE, r);
+      const say = `${op}، ${A.ar} ${fill(env[1], A.pn)}${env2 ? " و" + fill(env2[1], A.pn).replace(/^بن/, "بن") : ""}. ${level < 3 ? fill(sg[1], A.pn) + ". " : ""}${level === 3 ? "الدكتور اللي قبلك قال إن في حاجة غريبة في الفحص، بص على الورقة. " : ""}${cl}`;
+      const why = `${P.disease}. Final host: ${P.def}. Intermediate host: ${P.inter}. Site: ${P.site}.`;
+      if (seen) seen.add(key);
+      return {
+        id: "g" + Math.floor(r() * 1e9), gen: true, animal: A.k, farmer, level, say, history: hist.join(" "),
+        parasite: { answer: ans, wrong: wrongP }, treatment: tx, why,
+        flag, source: b ? [...b.src].join("; ") : "Lec 1-8 profile of " + ans
+      };
+    }
+    return null;
+  }
+
+  // حالات الحيوان البري بنفسه
+  function wild(level, r, seen) {
+    const keys = Object.keys(WILD);
+    for (let t = 0; t < 10; t++) {
+      const k = pick(keys, r); const [an, ans] = k.split("|");
+      const w = WILD[k]; const b = base[ans]; const P = PROFILES[ans];
+      const key = "wild|" + k + "|" + w.say.length;
+      const say = pick(w.say, r);
+      if (seen && seen.has(key + say)) continue;
+      const hist = {
+        "wolf|Echinococcus granulosus": "Wild wolf from the desert hills that fed on a dead sheep whose liver and lungs held large fluid-filled cysts with brood capsules. Tiny tapeworm (3-6 mm) in its small intestine.",
+        "fox|Echinococcus granulosus": "Wild fox that fed on discarded sheep liver and lungs containing large fluid-filled cysts. Tiny tapeworm (3-6 mm) in its small intestine.",
+        "fox|Toxascaris leonina": "Wild fox that hunts mice and rodents in the fields: mild enteric signs only. Worm with a lancet-like anterior end; eggs subglobular with a smooth shell. Rodents are paratenic hosts.",
+        "rat|Taenia taeniaeformis": "Wild rat living in a grain store with a farm cat that hunts it. Necropsy: a larval stage, Cysticercus fasciolaris (strobilocercus). The adult in the final host is about 60 cm long."
+      }[k];
+      const ref = CASES.find((c) => c.parasite.answer === ans && c.farmer == null) || b && { treatment: b.tx[0], flag: b.flag };
+      const wrongP = candidates(ans, an === "rat" ? "cat" : an === "wolf" || an === "fox" ? "dog" : "dog", new Set(), 3, r);
+      if (wrongP.length < 3) continue;
+      if (seen) seen.add(key + say);
+      const src = CASES.find((c) => c.parasite.answer === ans && (c.farmer == null || c.id === 23));
+      return {
+        id: "w" + Math.floor(r() * 1e9), gen: true, animal: an, farmer: null, speaker: w.sp, level: 3 - (r() < 0.4 ? 1 : 0), say, history: hist,
+        parasite: { answer: ans, wrong: wrongP }, treatment: (CASES.find((c) => c.parasite.answer === ans && c.farmer == null) || CASES.find((c) => c.parasite.answer === ans)).treatment,
+        why: `${P.disease}. Final host: ${P.def}. Intermediate host: ${P.inter}. Site: ${P.site}.`,
+        flag: (CASES.find((c) => c.parasite.answer === ans && c.farmer == null) || {}).flag,
+        source: (src && src.source) || "Lec 1-8"
+      };
+    }
+    return null;
+  }
+  return { gen, wild, count: () => names.length };
+}
+
+// لعبة "دكتور بيطري" - منطق اللعبة + رسم البكسل آرت
+// mountGame(root, CASES, PROFILES) بترجع دالة stop().
+
+const W = 96, H = 56, GY = 47; // حجم المشهد بالبكسل ومستوى الأرض
+
+const FARMERS = [
+  { female: false, skin: "#c98f5f", robe: "#6b7fa3", head: "turban", headc: "#f2efe6", mustache: true },
+  { female: false, skin: "#b57a4a", robe: "#8a5a3a", head: "cap", headc: "#f2efe6", mustache: true },
+  { female: true, skin: "#d9a273", robe: "#3f8f5a", head: "scarf", headc: "#c0392b" },
+  { female: true, skin: "#c98f5f", robe: "#e0b13a", head: "scarf", headc: "#2f6fb5" },
+  { female: false, skin: "#d9a273", robe: "#4b7d3a", head: "straw", headc: "#e8c25a", mustache: false },
+  { female: true, skin: "#b57a4a", robe: "#7d4fa8", head: "scarf", headc: "#e58bb0" },
+  { female: false, skin: "#c98f5f", robe: "#8e8e8e", head: "cap", headc: "#3b3b3b", mustache: true },
+  { female: true, skin: "#d9a273", robe: "#8a5a3a", head: "scarf", headc: "#f2efe6" },
+  { role: "الأستاذ (من المدينة)", female: false, skin: "#d9a273", robe: "#3f6fb5", head: "hair", headc: "#2b1b10", glasses: true, shirt: true },
+  { role: "الأستاذة (من المدينة)", female: true, skin: "#e8b48a", robe: "#c0508a", head: "longhair", headc: "#6b3a1e", shirt: true },
+  { role: "عمّ الحاج", female: false, skin: "#b57a4a", robe: "#a9a9a9", head: "turban", headc: "#f2efe6", beard: true },
+  { role: "الحاجة", female: true, skin: "#b57a4a", robe: "#2f2f2f", head: "scarf", headc: "#1f1f1f" },
+  { role: "الشاب", female: false, skin: "#c98f5f", robe: "#d9503c", head: "hair", headc: "#1c1c1c", shirt: true },
+  { role: "البنت الصغيرة", female: true, skin: "#d9a273", robe: "#f0c43a", head: "ponytail", headc: "#3a2410", shirt: true },
+  { role: "الصياد", female: false, skin: "#a96f40", robe: "#4a6a7a", head: "cap", headc: "#c0392b", mustache: true }
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+// يلف الكلام الإنجليزي في bdi عشان الاتجاه يفضل صح جوه النص العربي
+function fmt(s) {
+  return esc(s).replace(/[A-Za-z0-9µ][A-Za-z0-9µ .,\-\/+%()]*[A-Za-z0-9.)%]/g, (m) => `<bdi dir="ltr">${m}</bdi>`);
+}
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+// ---------- رسم ----------
+function makeR(ctx) {
+  return (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+}
+
+function drawBackground(R) {
+  R(0, 0, W, H, "#9bdcc9");
+  for (let x = 0; x < W; x += 12) R(x, 0, 1, 36, "#8ccfba");
+  R(0, 36, W, 3, "#6fb5a1");
+  R(0, 39, W, 17, "#c9a171");
+  for (let x = 0; x < W; x += 16) R(x, 39, 1, 17, "#b58c5e");
+  for (let y = 44; y < H; y += 6) R(0, y, W, 1, "#b58c5e");
+  // شباك
+  R(60, 6, 20, 16, "#5b4636"); R(62, 8, 16, 12, "#9fd6ff"); R(69, 8, 2, 12, "#5b4636"); R(62, 13, 16, 2, "#5b4636");
+  R(63, 9, 4, 3, "#d8f0ff");
+  // صليب العيادة
+  R(10, 7, 12, 12, "#fff"); R(14, 9, 4, 8, "#e0443e"); R(12, 11, 8, 4, "#e0443e");
+  // رف
+  R(30, 14, 22, 2, "#7a5a3a"); R(33, 8, 4, 6, "#e8e0b0"); R(39, 9, 4, 5, "#c7a0e0"); R(45, 7, 4, 7, "#9de0a6");
+}
+
+function person(R, x, y, f, frame, mood) {
+  const bob = frame % 2 ? 0 : 1;
+  y += bob ? 0 : -1;
+  const skin = f.skin;
+  const robe = f.robe;
+  // جسم
+  R(x + 2, y + 8, 10, 20, robe);
+  R(x + 2, y + 8, 10, 2, shade(robe, -25));
+  R(x, y + 9, 2, 9, robe); R(x + 12, y + 9, 2, 9, robe);
+  R(x, y + 18, 2, 2, skin); R(x + 12, y + 18, 2, 2, skin);
+  R(x + 3, y + 28, 3, 2, "#3a2a1a"); R(x + 8, y + 28, 3, 2, "#3a2a1a");
+  // رأس
+  R(x + 3, y + 1, 8, 8, skin);
+  R(x + 5, y + 4, 1, 2, "#222"); R(x + 8, y + 4, 1, 2, "#222");
+  if (mood === "worry") { R(x + 4, y + 3, 3, 1, "#222"); R(x + 8, y + 3, 3, 1, "#222"); }
+  R(x + 6, y + 7, 2, 1, "#8a3b2c");
+  if (f.mustache) R(x + 5, y + 6, 4, 1, "#2b1b10");
+  if (f.glasses) { R(x + 4, y + 3, 3, 3, "#1c1c1c"); R(x + 8, y + 3, 3, 3, "#1c1c1c"); R(x + 5, y + 4, 1, 1, "#bfe6ff"); R(x + 9, y + 4, 1, 1, "#bfe6ff"); }
+  if (f.beard) { R(x + 4, y + 7, 6, 4, "#e6e6e6"); R(x + 6, y + 7, 2, 1, "#8a3b2c"); }
+  if (f.shirt) { R(x + 5, y + 8, 4, 2, "#ffffff"); }
+  if (f.head === "hair") { R(x + 3, y - 1, 8, 3, f.headc); R(x + 3, y + 2, 1, 2, f.headc); }
+  if (f.head === "longhair") { R(x + 3, y - 1, 8, 3, f.headc); R(x + 2, y + 1, 2, 10, f.headc); R(x + 10, y + 1, 2, 10, f.headc); }
+  if (f.head === "ponytail") { R(x + 3, y - 1, 8, 3, f.headc); R(x + 11, y + 1, 2, 2, f.headc); R(x + 12, y + 3, 2, 6, f.headc); R(x + 11, y + 1, 2, 1, "#e0443e"); }
+  if (f.head === "turban") { R(x + 2, y - 2, 10, 4, f.headc); R(x + 3, y - 3, 8, 1, f.headc); R(x + 2, y + 1, 1, 2, shade(f.headc, -20)); }
+  if (f.head === "cap") { R(x + 3, y - 1, 8, 3, f.headc); R(x + 10, y + 1, 2, 1, f.headc); }
+  if (f.head === "straw") { R(x, y, 14, 1, f.headc); R(x + 3, y - 3, 8, 3, f.headc); R(x + 3, y - 1, 8, 1, "#b8412e"); }
+  if (f.head === "scarf") {
+    R(x + 2, y - 1, 10, 4, f.headc); R(x + 2, y + 3, 2, 8, f.headc); R(x + 10, y + 3, 2, 8, f.headc);
+    R(x + 3, y + 10, 8, 2, f.headc);
+  }
+}
+
+// د. محمد نبيل: شخصية بكسل بسمات عامة (شعر قصير غامق، دقن مرتبة، بدلة زرقاء، كرافتة حمرا)
+function prof(R, x, y, frame, mood) {
+  y += frame % 2 ? 0 : -1;
+  const skin = "#c98f5f", hair = "#1c1c1c", suit = "#2f5aa8", dark = "#234682";
+  R(x + 2, y + 23, 4, 6, "#1f2a44"); R(x + 9, y + 23, 4, 6, "#1f2a44");
+  R(x + 1, y + 29, 6, 2, "#111"); R(x + 8, y + 29, 6, 2, "#111");
+  R(x - 2, y + 8, 20, 16, suit); R(x - 3, y + 8, 22, 3, suit); R(x - 3, y + 8, 22, 1, dark);
+  R(x + 4, y + 9, 2, 9, dark); R(x + 10, y + 9, 2, 9, dark);
+  R(x + 6, y + 9, 4, 11, "#e6eef8");
+  R(x + 7, y + 9, 2, 2, "#b3203a"); R(x + 7, y + 11, 2, 9, "#b3203a"); R(x + 7, y + 19, 2, 1, "#8c1830");
+  R(x - 1, y + 20, 3, 1, "#1b2a4a"); R(x + 13, y + 20, 3, 1, "#1b2a4a");
+  R(x - 6, y + 9, 4, 13, suit); R(x - 6, y + 9, 1, 13, dark); R(x - 6, y + 22, 4, 3, skin);
+  if (mood === "happy") { R(x + 18, y + 2, 4, 11, suit); R(x + 18, y - 1, 4, 3, skin); }
+  else { R(x + 18, y + 9, 4, 13, suit); R(x + 18, y + 22, 4, 3, skin); }
+  R(x + 3, y, 10, 9, skin);
+  R(x + 3, y - 1, 10, 3, hair); R(x + 2, y, 1, 3, hair); R(x + 13, y, 1, 3, hair);
+  R(x + 3, y + 5, 2, 5, "#2a211c"); R(x + 11, y + 5, 2, 5, "#2a211c"); R(x + 5, y + 8, 6, 3, "#2a211c"); R(x + 5, y + 6, 2, 1, "#2a211c"); R(x + 9, y + 6, 2, 1, "#2a211c");
+  R(x + 5, y + 3, 2, 1, "#111"); R(x + 9, y + 3, 2, 1, "#111");
+  R(x + 7, y + 7, 2, 1, mood === "happy" ? "#fff" : "#8a3b2c");
+}
+
+function shade(hex, d) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v) => Math.max(0, Math.min(255, v + d));
+  const r = c(n >> 16), g = c((n >> 8) & 255), b = c(n & 255);
+  return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function doctor(R, x, y, female, frame, mood) {
+  y += frame % 2 ? 0 : -1;
+  const skin = female ? "#e8b48a" : "#d9a273";
+  const hair = female ? "#6b3a1e" : "#2b1b10";
+  // سيقان/حذاء
+  R(x + 3, y + 28, 3, 2, "#222"); R(x + 8, y + 28, 3, 2, "#222");
+  // بالطو أبيض
+  R(x + 1, y + 8, 12, 20, "#ffffff");
+  R(x + 1, y + 8, 12, 1, "#dfe6ee");
+  R(x + 6, y + 9, 2, 19, "#dfe6ee");
+  R(x - 1, y + 9, 2, 10, "#ffffff"); R(x + 13, y + 9, 2, 10, "#ffffff");
+  R(x - 1, y + 19, 2, 2, skin); R(x + 13, y + 19, 2, 2, skin);
+  R(x + 5, y + 9, 4, 2, "#3b82c4"); // قميص
+  // سماعة
+  R(x + 4, y + 9, 1, 7, "#2b2b2b"); R(x + 9, y + 9, 1, 7, "#2b2b2b"); R(x + 4, y + 16, 6, 1, "#2b2b2b");
+  R(x + 6, y + 17, 2, 2, "#9aa7b3"); R(x + 6, y + 17, 2, 1, "#cfd8e0");
+  // جيب
+  R(x + 2, y + 18, 3, 3, "#dfe6ee"); R(x + 3, y + 16, 1, 2, "#e0443e");
+  // رأس
+  R(x + 3, y + 1, 8, 8, skin);
+  R(x + 3, y, 8, 3, hair);
+  if (female) { R(x + 2, y + 1, 1, 9, hair); R(x + 11, y + 1, 1, 9, hair); R(x + 11, y + 9, 3, 3, hair); R(x + 12, y + 2, 2, 2, "#e0443e"); }
+  else { R(x + 3, y, 1, 4, hair); R(x + 10, y, 1, 3, hair); }
+  // نضارة
+  R(x + 4, y + 4, 3, 3, "#1c1c1c"); R(x + 8, y + 4, 3, 3, "#1c1c1c");
+  R(x + 5, y + 5, 1, 1, "#bfe6ff"); R(x + 9, y + 5, 1, 1, "#bfe6ff"); R(x + 7, y + 5, 1, 1, "#1c1c1c");
+  if (mood === "happy") { R(x + 5, y + 8, 4, 1, "#8a3b2c"); R(x + 4, y + 7, 1, 1, "#8a3b2c"); R(x + 9, y + 7, 1, 1, "#8a3b2c"); }
+  else R(x + 6, y + 8, 2, 1, "#8a3b2c");
+}
+
+function eye(R, x, y, mood) {
+  if (mood === "happy") { R(x, y + 1, 1, 1, "#222"); R(x + 1, y, 1, 1, "#222"); R(x + 2, y + 1, 1, 1, "#222"); }
+  else if (mood === "sick") { R(x, y, 1, 1, "#222"); R(x + 2, y, 1, 1, "#222"); R(x + 1, y + 1, 1, 1, "#222"); R(x, y + 2, 1, 1, "#222"); R(x + 2, y + 2, 1, 1, "#222"); }
+  else R(x, y, 2, 2, "#222");
+}
+
+const QUAD = {
+  dog: { bw: 15, bh: 8, legh: 6, hw: 7, hh: 7, neck: 3, body: "#c8955a", head: "#c8955a", snout: "#8a5a2b", ear: "floppy", earc: "#7a4a22", tail: "up", tl: 5, tailc: "#c8955a", legc: "#b0804a", belly: "#e3c08f" },
+  puppy: { bw: 10, bh: 6, legh: 4, hw: 6, hh: 6, neck: 2, body: "#d9a86c", head: "#d9a86c", snout: "#8a5a2b", ear: "floppy", earc: "#8a5a2b", tail: "up", tl: 3, tailc: "#d9a86c", legc: "#c8955a", belly: "#f0d4a8" },
+  cat: { bw: 13, bh: 7, legh: 5, hw: 7, hh: 6, neck: 2, body: "#e08a3c", head: "#e08a3c", snout: "#f6d2b0", ear: "point", earc: "#e08a3c", tail: "up", tl: 10, tailc: "#e08a3c", legc: "#c9742a", belly: "#f6d2b0", stripes: "#a85a1a" },
+  kitten: { bw: 9, bh: 5, legh: 4, hw: 6, hh: 5, neck: 1, body: "#9a9a9a", head: "#9a9a9a", snout: "#e8e8e8", ear: "point", earc: "#9a9a9a", tail: "up", tl: 6, tailc: "#9a9a9a", legc: "#808080", belly: "#e8e8e8", stripes: "#6a6a6a" },
+  cow: { bw: 24, bh: 11, legh: 8, hw: 8, hh: 9, neck: 4, body: "#f4f1ea", head: "#f4f1ea", snout: "#f0a0a8", ear: "point", earc: "#3a3a3a", tail: "down", tl: 9, tailc: "#3a3a3a", legc: "#d8d4c8", belly: "#f4f1ea", patches: [[3, 1, 6, 5], [13, 3, 7, 6], [17, 0, 4, 3]], horns: true, udder: true },
+  calf: { bw: 15, bh: 7, legh: 6, hw: 7, hh: 7, neck: 3, body: "#b57a4a", head: "#b57a4a", snout: "#f0c0a8", ear: "point", earc: "#7a4a22", tail: "down", tl: 6, tailc: "#7a4a22", legc: "#8a5a2b", belly: "#c99160" },
+  sheep: { bw: 18, bh: 10, legh: 6, hw: 6, hh: 7, neck: 3, body: "#f7f5ef", head: "#3a3a3a", snout: "#4a4a4a", ear: "point", earc: "#3a3a3a", tail: "none", tl: 0, tailc: "#f7f5ef", legc: "#3a3a3a", belly: "#f7f5ef", wool: true },
+  horse: { bw: 22, bh: 10, legh: 11, hw: 6, hh: 11, neck: 8, body: "#8b5a2b", head: "#8b5a2b", snout: "#6a4220", ear: "point", earc: "#6a4220", tail: "down", tl: 11, tailc: "#2b1b10", legc: "#6a4220", belly: "#8b5a2b", mane: "#2b1b10" },
+  foal: { bw: 14, bh: 7, legh: 9, hw: 5, hh: 8, neck: 5, body: "#c08a4a", head: "#c08a4a", snout: "#9a6a30", ear: "point", earc: "#9a6a30", tail: "down", tl: 7, tailc: "#4a3320", legc: "#9a6a30", belly: "#c08a4a", mane: "#4a3320" },
+  fox: { bw: 14, bh: 7, legh: 6, hw: 7, hh: 6, neck: 2, body: "#d9732a", head: "#d9732a", snout: "#3a2a22", ear: "point", earc: "#2b1b10", tail: "down", tl: 9, tailc: "#e68a3c", legc: "#2b1b10", belly: "#f4ede0" },
+  wolf: { bw: 19, bh: 9, legh: 8, hw: 8, hh: 7, neck: 3, body: "#8d939a", head: "#8d939a", snout: "#4a4f55", ear: "point", earc: "#5a5f66", tail: "down", tl: 9, tailc: "#6c7279", legc: "#6c7279", belly: "#c8cdd2" },
+  rabbit: { bw: 10, bh: 6, legh: 4, hw: 6, hh: 6, neck: 1, body: "#f2eee6", head: "#f2eee6", snout: "#f6c4c4", ear: "long", earc: "#e8c8c8", tail: "puff", tl: 2, tailc: "#ffffff", legc: "#d8d2c4", belly: "#ffffff" },
+  rat: { bw: 9, bh: 4, legh: 2, hw: 5, hh: 4, neck: 1, body: "#7a6a5a", head: "#7a6a5a", snout: "#e8b8b0", ear: "round", earc: "#e8b8b0", tail: "down", tl: 9, tailc: "#e8b8b0", legc: "#5a4a3a", belly: "#a99a8a" },
+  pig: { bw: 17, bh: 9, legh: 4, hw: 8, hh: 8, neck: 1, body: "#f4a6b8", head: "#f4a6b8", snout: "#ee8fa6", ear: "floppy", earc: "#e88aa2", tail: "curl", tl: 3, tailc: "#e88aa2", legc: "#e88aa2", belly: "#f4a6b8", bigSnout: true }
+};
+
+function quad(R, ax, gy, o, frame, mood) {
+  const bob = frame % 2 ? 0 : 1;
+  const by = gy - o.legh - o.bh - bob;
+  const bx = ax + o.hw - 2;
+  const hy = by - o.neck;
+  // ذيل
+  if (o.tail === "up") { R(bx + o.bw - 1, by - o.tl + 3, 2, o.tl, o.tailc); R(bx + o.bw - 2, by - o.tl + 3, 3, 1, o.tailc); }
+  if (o.tail === "down") { R(bx + o.bw - 1, by + 1, 2, o.tl, o.tailc); }
+  if (o.tail === "curl") { R(bx + o.bw, by + 1, 2, 1, o.tailc); R(bx + o.bw + 1, by + 2, 1, 2, o.tailc); R(bx + o.bw, by + 3, 2, 1, o.tailc); }
+  // رجلين
+  const lw = o.legh > 8 ? 2 : 3;
+  const legs = [bx + 1, bx + 4, bx + o.bw - 6, bx + o.bw - 3];
+  legs.forEach((lx, i) => R(lx, gy - o.legh, lw, o.legh + (i % 2 && !(frame % 2) ? -1 : 0), o.legc));
+  legs.forEach((lx) => R(lx, gy - 1, lw, 1, "#2b2b2b"));
+  // جسم
+  if (o.wool) {
+    R(bx, by, o.bw, o.bh, o.body);
+    for (let i = 0; i < o.bw; i += 3) { R(bx + i, by - 1, 3, 1, o.body); R(bx + i + 1, by + o.bh, 2, 1, o.body); }
+    R(bx + 2, by + 3, 2, 2, "#e4e0d4"); R(bx + 9, by + 5, 3, 2, "#e4e0d4"); R(bx + 13, by + 2, 2, 2, "#e4e0d4");
+  } else {
+    R(bx, by, o.bw, o.bh, o.body);
+    R(bx + 1, by + o.bh - 2, o.bw - 2, 2, o.belly);
+  }
+  if (o.patches) o.patches.forEach((p) => R(bx + p[0], by + p[1], p[2], p[3], "#33302e"));
+  if (o.stripes) { for (let i = 3; i < o.bw - 2; i += 3) R(bx + i, by, 1, 3, o.stripes); }
+  if (o.udder) R(bx + o.bw - 8, by + o.bh, 4, 2, "#f0a0a8");
+  if (o.mane) { R(bx - 1, hy, 3, o.neck + 2, o.mane); R(ax + o.hw - 3, hy - 1, 3, 1, o.mane); }
+  // رأس
+  const hx = ax;
+  R(hx, hy, o.hw, o.hh, o.head);
+  if (o.neck > 3) R(hx + o.hw - 3, hy + o.hh - 2, 5, o.neck + 2, o.head);
+  // خطم
+  if (o.bigSnout) { R(hx - 2, hy + o.hh - 5, 4, 4, o.snout); R(hx - 1, hy + o.hh - 4, 1, 1, "#7a3a4a"); R(hx + 1, hy + o.hh - 4, 1, 1, "#7a3a4a"); }
+  else R(hx, hy + o.hh - Math.min(4, o.hh - 2), 3, Math.min(3, o.hh - 3), o.snout);
+  // وودان
+  if (o.ear === "floppy") R(hx + o.hw - 3, hy + 1, 3, 4, o.earc);
+  if (o.ear === "long") { R(hx + o.hw - 3, hy - 7, 2, 7, o.body); R(hx + o.hw - 3, hy - 6, 1, 5, o.earc); R(hx + 1, hy - 6, 2, 6, o.body); }
+  if (o.ear === "round") { R(hx + o.hw - 3, hy - 2, 2, 2, o.earc); }
+  if (o.tail === "puff") R(bx + o.bw - 1, by + 1, 3, 3, o.tailc);
+  if (o.ear === "point") { R(hx + o.hw - 3, hy - 2, 2, 2, o.earc); R(hx + 1, hy - 2, 2, 2, o.earc); }
+  if (o.horns) { R(hx + 1, hy - 3, 1, 3, "#f0e6c8"); R(hx + o.hw - 2, hy - 3, 1, 3, "#f0e6c8"); }
+  if (o.wool) { R(hx - 1, hy - 1, o.hw + 1, 2, o.body); }
+  eye(R, hx + 2, hy + (o.hh > 7 ? 2 : 1), mood);
+  if (mood === "sick") { R(hx + o.hw - 2, hy - 1, 1, 2, "#6fdc6f"); }
+}
+
+function bird(R, ax, gy, kind, frame, mood) {
+  const bob = frame % 2 ? 0 : 1;
+  if (kind === "hen") {
+    R(ax + 7, gy - 4, 1, 4, "#f6a21b"); R(ax + 11, gy - 4, 1, 4, "#f6a21b"); R(ax + 6, gy - 1, 3, 1, "#f6a21b"); R(ax + 10, gy - 1, 3, 1, "#f6a21b");
+    R(ax + 4, gy - 13 - bob, 14, 9, "#f4f0e6");
+    R(ax + 16, gy - 17 - bob, 3, 6, "#d9d2c0"); R(ax + 18, gy - 15 - bob, 2, 4, "#c8c0ac");
+    R(ax + 8, gy - 11 - bob, 6, 4, "#e2dccb");
+    R(ax + 2, gy - 18 - bob, 6, 7, "#f4f0e6");
+    R(ax + 3, gy - 21 - bob, 4, 3, "#e0443e");
+    R(ax, gy - 15 - bob, 3, 2, "#f6a21b");
+    R(ax + 2, gy - 12 - bob, 2, 2, "#e0443e");
+    eye(R, ax + 4, gy - 17 - bob, mood === "sick" ? "sick" : mood);
+  } else if (kind === "pigeon") {
+    R(ax + 7, gy - 3, 1, 3, "#d9507a"); R(ax + 10, gy - 3, 1, 3, "#d9507a");
+    R(ax + 3, gy - 10 - bob, 12, 7, "#8f98a3"); R(ax + 13, gy - 8 - bob, 5, 3, "#6a727c");
+    R(ax + 7, gy - 9 - bob, 5, 3, "#aab2bc"); R(ax + 4, gy - 8 - bob, 5, 2, "#7a828c");
+    R(ax + 2, gy - 14 - bob, 5, 6, "#8f98a3"); R(ax + 3, gy - 11 - bob, 3, 2, "#5ca878");
+    R(ax - 1, gy - 12 - bob, 3, 1, "#f2c27a");
+    eye(R, ax + 3, gy - 13 - bob, mood === "sick" ? "sick" : mood);
+  } else {
+    R(ax + 8, gy - 4, 1, 4, "#f6a21b"); R(ax + 13, gy - 4, 1, 4, "#f6a21b"); R(ax + 7, gy - 1, 3, 1, "#f6a21b"); R(ax + 12, gy - 1, 3, 1, "#f6a21b");
+    R(ax + 3, gy - 14 - bob, 18, 10, "#ffffff");
+    R(ax + 18, gy - 15 - bob, 4, 3, "#e8e8e8");
+    R(ax + 8, gy - 12 - bob, 7, 4, "#e8e8e8");
+    R(ax + 3, gy - 26 - bob, 3, 13, "#ffffff");
+    R(ax + 1, gy - 28 - bob, 6, 4, "#ffffff");
+    R(ax - 3, gy - 26 - bob, 4, 2, "#f6a21b");
+    eye(R, ax + 3, gy - 27 - bob, mood === "sick" ? "sick" : mood);
+  }
+  if (mood === "sick") R(ax + 6, gy - (kind === "hen" ? 19 : kind === "pigeon" ? 16 : 29) - bob, 1, 2, "#6fdc6f");
+}
+
+function animal(R, ax, kind, frame, mood) {
+  if (kind === "hen" || kind === "goose" || kind === "pigeon") bird(R, ax, GY, kind, frame, mood);
+  else quad(R, ax, GY, QUAD[kind], frame, mood);
+}
+
+function hearts(R, x, y, frame) {
+  const f = frame % 2 ? 0 : 1;
+  [[0, 0], [9, -4], [-7, -3]].forEach(([dx, dy]) => {
+    const hx = x + dx, hy = y + dy - f;
+    R(hx, hy, 2, 2, "#ff4f7a"); R(hx + 3, hy, 2, 2, "#ff4f7a"); R(hx, hy + 1, 5, 2, "#ff4f7a"); R(hx + 1, hy + 3, 3, 1, "#ff4f7a"); R(hx + 2, hy + 4, 1, 1, "#ff4f7a");
+  });
+}
+
+function drawScene(canvas, s) {
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  const R = makeR(ctx);
+  drawBackground(R);
+  // مكتب
+  R(0, 49, W, 7, "#7a5a3a"); R(0, 49, W, 1, "#9a7a52");
+  const frame = s.frame;
+  const walking = s.walk < 14;
+  const dx = walking ? -(14 - s.walk) * 3 : 0;
+  if (s.prof) {
+    prof(R, 30, GY - 29, frame, "happy");
+  } else if (s.farmer != null) {
+    const f = FARMERS[s.farmer % FARMERS.length];
+    person(R, 6 + dx, GY - 29, f, walking ? frame : frame, s.mood === "happy" ? "happy" : "worry");
+    animal(R, 30 + dx, s.animal, frame, s.mood);
+  } else if (s.animal) {
+    animal(R, 24 + dx, s.animal, frame, s.mood);
+  }
+  if (s.trophy) {
+    R(40, 22, 14, 9, "#ffcf4a"); R(42, 31, 10, 3, "#e0b030"); R(45, 34, 4, 4, "#c99a1c"); R(40, 38, 14, 3, "#8a5a2b");
+    R(37, 23, 3, 5, "#ffcf4a"); R(54, 23, 3, 5, "#ffcf4a"); R(43, 24, 2, 4, "#fff4b0");
+  }
+  if (s.doctorFemale != null) doctor(R, 78, GY - 29, s.doctorFemale, frame, s.mood === "happy" ? "happy" : "");
+  if (s.mood === "happy" && !s.prof && !s.trophy) hearts(R, 44, 18, frame);
+  if (s.confetti) {
+    const cols = ["#ff4f7a", "#ffcf4a", "#7fd3ff", "#7fe39a", "#c7a0e0"];
+    for (let i = 0; i < 46; i++) R((i * 37 + frame * 3) % W, (i * 53 + frame * 4) % (H - 6), 2, 2, cols[i % 5]);
+  }
+}
+
+// ---------- اللعبة ----------
+const TITLES = ["طبيب امتياز 🩺", "طبيب مقيم 🏥", "أخصائي 🔬", "استشاري 🎓", "أستاذ دكتور 👑"];
+const PROF_MSGS = ["عاش يا دكتور! ٣٠ حالة صح، كمل كده.", "شغل ممتاز! عينك على الدودة وإيدك على العلاج.", "فخور بيك يا دكتور. كمل ومتقفش.", "كده الباراسيتولوجي بقت في جيبك، كمل!"];
+const P_RIGHT = 10, P_WRONG = 5;
+
+function defaultStore() {
+  let mem = { players: {}, last: "" };
+  let ls = null;
+  try { ls = window.localStorage; ls.getItem("vetgame.v1"); } catch (e) { ls = null; }
+  if (ls) { try { mem = JSON.parse(ls.getItem("vetgame.v1")) || mem; } catch (e) {} }
+  return { persistent: !!ls, get: () => mem, set: (v) => { mem = v; if (ls) { try { ls.setItem("vetgame.v1", JSON.stringify(v)); } catch (e) {} } } };
+}
+
+function mountGame(root, CASES, PROFILES, opts) {
+  opts = opts || {};
+  const store = opts.store || defaultStore();
+  const G = opts.gen || null;
+  const state = {
+    screen: "title", doctorFemale: false, level: 0, mode: G ? "endless" : "classic", name: "",
+    queue: [], i: 0, score: 0, correct1: 0, correct2: 0, answered: 0, full: 0, missed: [], review: false,
+    step: 0, farmer: 0, mood: "sick", walk: 0, frame: 0, events: [], ev: null, seen: new Set(), usedHand: new Set()
+  };
+  const data0 = store.get() || {};
+  state.name = data0.last || "";
+
+  root.classList.add("vg-root");
+  root.setAttribute("dir", "rtl");
+  let timer = setInterval(tick, 140);
+  let canvas = null;
+  const rnd = Math.random;
+
+  function tick() {
+    state.frame++;
+    if (state.walk < 14) state.walk++;
+    if (canvas && canvas.isConnected) drawScene(canvas, sceneState());
+  }
+  function sceneState() {
+    const base = { walk: 99, frame: state.frame, doctorFemale: state.doctorFemale };
+    if (state.screen === "title") return { ...base, farmer: state.titleFarmer, animal: state.titleAnimal, mood: "sick" };
+    if (state.screen === "rank") return { ...base, farmer: null, animal: null, mood: "happy", trophy: true };
+    if (state.screen === "event") {
+      const k = state.ev.kind;
+      return { ...base, farmer: null, animal: null, mood: "happy", prof: k === "prof" || k === "win", trophy: k === "hundred", confetti: k === "hundred" || k === "win" };
+    }
+    if (state.screen === "end") return { ...base, farmer: state.farmer, animal: state.queue[state.queue.length - 1].animal, mood: "happy" };
+    const c = state.queue[state.i];
+    return { farmer: c.farmer, animal: c.animal, mood: state.mood, walk: state.walk, frame: state.frame, doctorFemale: state.doctorFemale };
+  }
+
+  function scene() {
+    return `<div class="vg-scene"><canvas class="vg-canvas" width="${W}" height="${H}"></canvas></div>`;
+  }
+  function bind() {
+    canvas = root.querySelector(".vg-canvas");
+    if (canvas) drawScene(canvas, sceneState());
+  }
+
+  // ---------- بيانات اللاعب ----------
+  function key(n) { return String(n || "").trim().toLowerCase(); }
+  function playerName() { return (state.name || "").trim().slice(0, 16) || "لاعب"; }
+  function getP() {
+    const d = store.get() || { players: {}, last: "" };
+    const k = key(playerName());
+    const p = (d.players || {})[k] || { name: playerName(), points: 0, right: 0, wrong: 0, full: 0, played: 0 };
+    return { d, k, p };
+  }
+  function saveP(p, k, d) {
+    const nd = { players: { ...(d.players || {}), [k]: p }, last: playerName() };
+    store.set(nd);
+  }
+  function titleOf(points) { const n = Math.floor(points / 100); return n < 1 ? "طبيب تحت التدريب 🐣" : TITLES[Math.min(n, TITLES.length) - 1]; }
+
+  function render() { render0(); addCredit(); }
+  const FONT = {M:[17,27,21,17,17,17,17],a:[0,0,14,1,15,17,15],d:[1,1,13,19,17,19,13],e:[0,0,14,17,31,16,14],b:[16,16,22,25,17,25,22],y:[0,0,17,17,15,1,14],E:[31,16,16,30,16,16,31],l:[12,4,4,4,4,4,14],r:[0,0,22,25,16,16,16],' ':[0,0,0,0,0,0,0]};
+  function addCredit() {
+    const txt = 'Made by El dealer', S = 3;
+    const cv = document.createElement('canvas');
+    cv.width = (txt.length * 6) * S; cv.height = 7 * S;
+    cv.style.cssText = 'display:block;margin:18px auto 24px;image-rendering:pixelated;max-width:90%';
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', txt);
+    const c = cv.getContext('2d'); c.fillStyle = '#ffd24a';
+    [...txt].forEach((ch, i) => { (FONT[ch] || FONT[' ']).forEach((row, y) => { for (let x = 0; x < 5; x++) if (row & (16 >> x)) c.fillRect((i * 6 + x) * S, y * S, S, S); }); });
+    root.appendChild(cv);
+  }
+  function render0() {
+    if (state.screen === "title") return renderTitle();
+    if (state.screen === "play") return renderPlay();
+    if (state.screen === "end") return renderEnd();
+    if (state.screen === "rank") return renderRank();
+    if (state.screen === "event") return renderEvent();
+  }
+
+  function renderTitle() {
+    const n = (lv) => CASES.filter((c) => !lv || c.level === lv).length;
+    state.titleFarmer = state.titleFarmer ?? 2;
+    state.titleAnimal = state.titleAnimal || "cow";
+    const { p } = getP();
+    root.innerHTML = `
+      <div class="vg-wrap">
+        <h1 class="vg-title">🐾 دكتور بيطري</h1>
+        <p class="vg-sub">Veterinary Parasitology Game</p>
+        ${scene()}
+        <div class="vg-panel">
+          <div class="vg-label">اسمك (اسم بس)</div>
+          <input class="vg-input" data-name maxlength="16" placeholder="اكتب اسمك" value="${esc(state.name)}" autocomplete="off">
+          <div class="vg-note">نقطتك الحالية: <b>${p.points}</b> · ${titleOf(p.points)}</div>
+          <div class="vg-label">اختار الدكتور</div>
+          <div class="vg-row">
+            <button class="vg-pick ${!state.doctorFemale ? "on" : ""}" data-g="m">👨‍⚕️ دكتور</button>
+            <button class="vg-pick ${state.doctorFemale ? "on" : ""}" data-g="f">👩‍⚕️ دكتورة</button>
+          </div>
+          <div class="vg-label">نوع اللعب</div>
+          <div class="vg-row wrap">
+            ${G ? `<button class="vg-chip ${state.mode === "endless" ? "on" : ""}" data-mode="endless">♾️ حالات بلا نهاية</button>` : ""}
+            <button class="vg-chip ${state.mode === "classic" ? "on" : ""}" data-mode="classic">جولة الـ${CASES.length} حالة المكتوبة</button>
+          </div>
+          <div class="vg-label">المستوى</div>
+          <div class="vg-row wrap">
+            ${[[0, "الكل"], [1, "سهل"], [2, "متوسط"], [3, "صعب"]].map(([lv, t]) => `<button class="vg-chip ${state.level === lv ? "on" : ""}" data-lv="${lv}">${t}${state.mode === "classic" ? " (" + n(lv) + ")" : ""}</button>`).join("")}
+          </div>
+          <button class="vg-big" data-act="start">ابدأ الكشف ▶</button>
+          <button class="vg-big alt" data-act="rank">🏆 الترتيب</button>
+          <p class="vg-note">كل فلاح (أو حيوان بري!) بييجي بحالة جديدة: اتعرف على الطفيل <b>(Parasite)</b> وبعدين اختار العلاج <b>(Treatment)</b>. كل إجابة صح +${P_RIGHT} نقطة، وكل إجابة غلط −${P_WRONG}. كل ١٠٠ نقطة بيحصل حدث مميز، وكل ٣٠ حالة صح بيزورك د. محمد نبيل. الحالات من محاضرات الباراسيتولوجي بس.</p>
+        </div>
+      </div>`;
+    root.querySelector("[data-name]").oninput = (e) => { state.name = e.target.value; };
+    root.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { state.doctorFemale = b.dataset.g === "f"; renderTitle(); });
+    root.querySelectorAll("[data-lv]").forEach((b) => b.onclick = () => { state.level = +b.dataset.lv; renderTitle(); });
+    root.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => { state.mode = b.dataset.mode; renderTitle(); });
+    root.querySelector("[data-act=start]").onclick = () => start();
+    root.querySelector("[data-act=rank]").onclick = () => { state.screen = "rank"; renderRank(); };
+    bind();
+  }
+
+  function renderRank() {
+    const d = store.get() || { players: {} };
+    const rows = Object.values(d.players || {}).sort((a, b) => b.points - a.points || b.full - a.full).slice(0, 20);
+    root.innerHTML = `
+      <div class="vg-wrap">
+        <h1 class="vg-title">🏆 الترتيب</h1>
+        ${scene()}
+        <div class="vg-panel">
+          ${rows.length ? `<ol class="vg-rank-list">${rows.map((r, i) => `<li><span class="vg-pos">${i + 1}</span><span class="vg-pname">${esc(r.name)}<small>${titleOf(r.points)}</small></span><span class="vg-pts">${r.points}<small>✔${r.right} ✘${r.wrong}</small></span></li>`).join("")}</ol>` : `<div class="vg-note">لسه مفيش لاعبين. اكتب اسمك والعب أول حالة.</div>`}
+          <p class="vg-note vg-honest">⚠ الترتيب ده بيتحفظ على جهازك بس (أسماء ونقط، من غير أي بيانات تانية)، ومش مشترك مع أصحابك. ${store.persistent ? "" : "ومش بيتحفظ بعد ما تقفل الصفحة لو فاتحها من غير حساب Instinct."}</p>
+          <button class="vg-big ghost" data-act="home">رجوع</button>
+        </div>
+      </div>`;
+    root.querySelector("[data-act=home]").onclick = () => { state.screen = "title"; renderTitle(); };
+    bind();
+  }
+
+  // ---------- اختيار الحالات ----------
+  function lvlFilter() { return state.level || (rnd() < 0.3 ? 1 : rnd() < 0.65 ? 2 : 3); }
+  function nextEndless() {
+    const lv = lvlFilter();
+    const hand = CASES.filter((c) => (!state.level || c.level === state.level) && !state.usedHand.has(c.id));
+    const r = rnd();
+    let c = null;
+    if (G && r < 0.1) c = G.wild(lv, rnd, state.seen);
+    if (!c && hand.length && r < 0.28) { c = hand[Math.floor(rnd() * hand.length)]; state.usedHand.add(c.id); }
+    if (!c && G) { c = G.gen(lv, rnd, state.seen); if (!c) { state.seen.clear(); c = G.gen(lv, rnd, state.seen); } }
+    if (!c) c = CASES[Math.floor(rnd() * CASES.length)];
+    return c;
+  }
+
+  function start(list) {
+    state.i = 0; state.score = 0; state.correct1 = 0; state.correct2 = 0; state.answered = 0; state.full = 0; state.missed = [];
+    state.events = []; state.seen = new Set(); state.usedHand = new Set();
+    if (list) { state.review = true; state.queue = shuffle(list); }
+    else if (state.mode === "endless" && G) { state.review = false; state.queue = [nextEndless()]; }
+    else { state.review = false; state.queue = shuffle(CASES.filter((c) => !state.level || c.level === state.level)); }
+    state.screen = "play";
+    newCase();
+  }
+  const endless = () => state.mode === "endless" && !state.review && !!G;
+
+  function newCase() {
+    const c = state.queue[state.i];
+    state.step = 0; state.mood = "sick"; state.walk = 0;
+    state.opts1 = shuffle([c.parasite.answer, ...c.parasite.wrong]);
+    state.opts2 = shuffle([c.treatment.answer, ...c.treatment.wrong]);
+    state.pick1 = null; state.pick2 = null;
+    renderPlay();
+    root.scrollIntoView && root.scrollIntoView({ block: "start" });
+  }
+
+  function optionsHtml(opts, pick, answer, name) {
+    return opts.map((o, k) => {
+      let cls = "vg-opt";
+      if (pick != null) {
+        if (o === answer) cls += " right";
+        else if (o === pick) cls += " wrong";
+        else cls += " dim";
+      }
+      return `<button class="${cls}" data-${name}="${k}" ${pick != null ? "disabled" : ""}><span class="vg-key">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`;
+    }).join("");
+  }
+
+  function renderPlay() {
+    const c = state.queue[state.i];
+    const f = c.farmer == null ? { role: c.speaker || "الحيوان" } : FARMERS[c.farmer % FARMERS.length];
+    const total = state.queue.length;
+    const lvl = ["", "Easy", "Medium", "Hard"][c.level];
+    const { p } = getP();
+    let html = `
+      <div class="vg-wrap">
+        <div class="vg-hud">
+          <span>حالة ${state.i + 1}${endless() ? " ♾️" : "/" + total}</span>
+          <span class="vg-lvl l${c.level}">${lvl}</span>
+          <span>⭐ ${p.points}</span>
+          <button class="vg-fin" data-act="finish">إنهاء 🏁</button>
+        </div>
+        ${scene()}
+        <div class="vg-bubble"><div class="vg-who">${f.role || (f.female ? "الفلاحة" : "الفلاح")}:</div><div class="vg-say">${esc(c.say)}</div></div>
+        <div class="vg-file" dir="ltr"><div class="vg-ftitle">CASE FILE · ${esc(c.animal === "goose" ? "goose / duck" : c.animal)}</div><p>${esc(c.history)}</p></div>
+        <div class="vg-q" dir="ltr">1) Which parasite is it?</div>
+        <div class="vg-opts" dir="ltr">${optionsHtml(state.opts1, state.pick1, c.parasite.answer, "p")}</div>`;
+    if (state.step >= 1) {
+      html += `<div class="vg-q" dir="ltr">2) What is the treatment / action?</div>
+        <div class="vg-opts" dir="ltr">${optionsHtml(state.opts2, state.pick2, c.treatment.answer, "t")}</div>`;
+    }
+    if (state.step >= 2) html += resultHtml(c);
+    html += `</div>`;
+    root.innerHTML = html;
+    root.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => answer1(+b.dataset.p));
+    root.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => answer2(+b.dataset.t));
+    const nx = root.querySelector("[data-act=next]");
+    if (nx) nx.onclick = next;
+    root.querySelector("[data-act=finish]").onclick = () => finish();
+    bind();
+  }
+
+  // ---------- النقط ----------
+  function applyPoints(ok) {
+    const { d, k, p } = getP();
+    const before = p.points;
+    p.points = Math.max(0, p.points + (ok ? P_RIGHT : -P_WRONG));
+    if (ok) p.right++; else p.wrong++;
+    state.score = Math.max(0, state.score + (ok ? P_RIGHT : -P_WRONG));
+    saveP(p, k, d);
+    return before;
+  }
+  function answer1(k) {
+    const c = state.queue[state.i];
+    state.pick1 = state.opts1[k];
+    const ok = state.pick1 === c.parasite.answer;
+    if (ok) state.correct1++;
+    state.hundredBefore = state.hundredBefore ?? null;
+    state.b1 = applyPoints(ok);
+    state.step = 1;
+    renderPlay();
+    const q = root.querySelectorAll(".vg-q")[1];
+    q && q.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function answer2(k) {
+    const c = state.queue[state.i];
+    state.pick2 = state.opts2[k];
+    const ok1 = state.pick1 === c.parasite.answer;
+    const ok2 = state.pick2 === c.treatment.answer;
+    if (ok2) state.correct2++;
+    applyPoints(ok2);
+    state.answered++;
+    const both = ok1 && ok2;
+    if (!both) state.missed.push(c);
+    const { d, k: kk, p } = getP();
+    p.played++;
+    if (both) { p.full++; state.full++; }
+    saveP(p, kk, d);
+    // أحداث
+    const after = p.points;
+    const h0 = Math.floor(state.b1 / 100), h1 = Math.floor(after / 100);
+    state.events = [];
+    if (both && p.full % 30 === 0) state.events.push({ kind: "prof", msg: PROF_MSGS[Math.floor(rnd() * PROF_MSGS.length)] });
+    if (h1 > h0) state.events.push({ kind: "hundred", n: h1, points: after });
+    state.mood = both ? "happy" : "sick";
+    state.step = 2;
+    renderPlay();
+    const r = root.querySelector(".vg-result");
+    r && r.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function resultHtml(c) {
+    const ok1 = state.pick1 === c.parasite.answer;
+    const ok2 = state.pick2 === c.treatment.answer;
+    const both = ok1 && ok2;
+    const p = PROFILES[c.parasite.answer] || {};
+    const msg = both ? "🎉 تشخيص وعلاج صح! الحيوان اتحسن (+" + 2 * P_RIGHT + ")" : ok1 ? "الطفيل صح (+" + P_RIGHT + ") بس العلاج غلط (−" + P_WRONG + ")" : ok2 ? "العلاج صح (+" + P_RIGHT + ") بس الطفيل غلط (−" + P_WRONG + ")" : "محتاج مراجعة للحالة دي (−" + 2 * P_WRONG + ")";
+    const row = (k, v) => v ? `<tr><th>${k}</th><td>${esc(v)}</td></tr>` : "";
+    return `<div class="vg-result ${both ? "good" : "bad"}">
+      <div class="vg-msg">${msg}</div>
+      <div class="vg-ans" dir="ltr"><b>Parasite:</b> ${esc(c.parasite.answer)}<br><b>Treatment:</b> ${esc(c.treatment.answer)}</div>
+      <p class="vg-why" dir="ltr">${esc(c.why)}</p>
+      <table class="vg-prof" dir="ltr">
+        ${row("Disease", p.disease)}${row("Definitive host", p.def)}${row("Intermediate host", p.inter)}${row("Site", p.site)}${row("Infective stage", p.stage)}${row("Signs", p.signs)}
+      </table>
+      ${c.flag ? `<p class="vg-flag" dir="ltr">⚠ Note: ${esc(c.flag)}</p>` : ""}
+      <p class="vg-src" dir="ltr">Source: ${esc(c.source)}</p>
+      <button class="vg-big" data-act="next">${endless() || state.i + 1 < state.queue.length ? "الفلاح اللي بعده ▶" : "شوف النتيجة ▶"}</button>
+    </div>`;
+  }
+
+  function next() {
+    if (state.events && state.events.length) { state.ev = state.events.shift(); state.screen = "event"; return renderEvent(); }
+    advance();
+  }
+  function advance() {
+    state.i++;
+    if (endless() && state.i >= state.queue.length) state.queue.push(nextEndless());
+    if (state.i >= state.queue.length) { state.farmer = state.queue[state.queue.length - 1].farmer; return finish(true); }
+    state.screen = "play";
+    newCase();
+  }
+
+  function renderEvent() {
+    const ev = state.ev;
+    let title = "", msg = "", cls = "";
+    if (ev.kind === "prof") { title = "د. محمد نبيل جه يزورك 👨‍🏫"; msg = ev.msg; }
+    if (ev.kind === "win") { title = "د. محمد نبيل 🎓"; msg = "مبروك، انت دكتور شاطر! كل حالاتك صح."; }
+    if (ev.kind === "hundred") { title = `🎉 وصلت ${ev.n * 100} نقطة!`; msg = `لقب جديد: ${titleOf(ev.n * 100)}. استمر!`; }
+    root.innerHTML = `
+      <div class="vg-wrap">
+        <h1 class="vg-title">${title}</h1>
+        ${scene()}
+        <div class="vg-bubble"><div class="vg-who">${ev.kind === "hundred" ? "حدث مميز:" : "د. محمد نبيل:"}</div><div class="vg-say">${esc(msg)}</div></div>
+        <button class="vg-big" data-act="go">كمل ▶</button>
+      </div>`;
+    root.querySelector("[data-act=go]").onclick = () => {
+      if (state.events && state.events.length) { state.ev = state.events.shift(); return renderEvent(); }
+      if (state.ev.kind === "win") { state.screen = "end"; return renderEnd(); }
+      state.screen = "play";
+      if (state.finishing) { state.finishing = false; return renderEnd(); }
+      advance();
+    };
+    bind();
+  }
+
+  function finish(auto) {
+    if (!state.answered) { state.screen = "title"; return renderTitle(); }
+    state.farmer = state.queue[Math.min(state.i, state.queue.length - 1)].farmer;
+    if (state.answered >= 10 && !state.missed.length && !state.winShown) {
+      state.winShown = true; state.ev = { kind: "win" }; state.events = []; state.screen = "event"; return renderEvent();
+    }
+    state.winShown = false;
+    state.screen = "end";
+    renderEnd();
+  }
+
+  function renderEnd() {
+    const total = state.answered;
+    const acc = total ? Math.round((state.full / total) * 100) : 0;
+    const { p } = getP();
+    const rank = acc >= 90 ? "دكتور بيطري شاطر 🏆" : acc >= 70 ? "طبيب ممتاز 👏" : acc >= 50 ? "كويس، كمل مذاكرة 📚" : "محتاج مراجعة تانية 💪";
+    state.winShown = false;
+    root.innerHTML = `
+      <div class="vg-wrap">
+        <h1 class="vg-title">النتيجة</h1>
+        ${scene()}
+        <div class="vg-panel">
+          <div class="vg-score">⭐ ${state.score} نقطة في الجولة</div>
+          <div class="vg-rank">${rank}</div>
+          <div class="vg-note">حالات صح بالكامل: ${state.full}/${total} (${acc}%) · الطفيل الصح: ${state.correct1}/${total} · العلاج الصح: ${state.correct2}/${total}</div>
+          <div class="vg-note">${esc(playerName())}: <b>${p.points}</b> نقطة · ${titleOf(p.points)}</div>
+          ${state.missed.length ? `<div class="vg-label">حالات تحتاج مراجعة (${state.missed.length})</div>
+            <ul class="vg-miss" dir="ltr">${state.missed.map((c) => `<li><b>${esc(c.parasite.answer)}</b> <span>${esc(c.treatment.answer)}</span></li>`).join("")}</ul>
+            <button class="vg-big alt" data-act="review">راجع الحالات الغلط ▶</button>` : ""}
+          <button class="vg-big" data-act="again">العب تاني</button>
+          <button class="vg-big alt" data-act="rank">🏆 الترتيب</button>
+          <button class="vg-big ghost" data-act="home">القائمة</button>
+        </div>
+      </div>`;
+    const rv = root.querySelector("[data-act=review]");
+    if (rv) rv.onclick = () => start(state.missed.slice());
+    root.querySelector("[data-act=again]").onclick = () => start();
+    root.querySelector("[data-act=rank]").onclick = () => { state.screen = "rank"; renderRank(); };
+    root.querySelector("[data-act=home]").onclick = () => { state.screen = "title"; renderTitle(); };
+    bind();
+  }
+
+  root.__vg = { state };
+  render();
+  return function stop() { clearInterval(timer); root.innerHTML = ""; };
+}
+
+mountGame(document.getElementById('app'), CASES, PROFILES, {gen: makeGenerator(CASES, PROFILES)});
+</script></body></html>
